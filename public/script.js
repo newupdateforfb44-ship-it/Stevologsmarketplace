@@ -1753,7 +1753,7 @@ function renderCard(item) {
   const remaining = isFolder
     ? `<div class="prod-qty" style="color:${item.soldOut?'var(--red)':'var(--green,#2ecc71)'}">${item.soldOut?'Sold Out':`${item.availableCount} available`}</div>`
     : isTool
-    ? (item.toolQty>0 ? `<div class="prod-qty"><svg class="icon i-hash" aria-hidden="true"><use href="#i-hash"/></svg> ${Math.max(0,item.toolQty-(item.soldCount||0))} left</div>` : '<div class="prod-qty"><svg class="icon i-refresh" aria-hidden="true"><use href="#i-refresh"/></svg> Unlimited</div>')
+    ? (item.toolQty>0 ? `<div class="prod-qty"><svg class="icon i-hash" aria-hidden="true"><use href="#i-hash"/></svg> ${Math.max(0,item.toolQty-(item.soldCount||0))} left</div>` : `<div class="prod-qty" style="color:var(--green,#2ecc71);font-weight:700"><svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg> ${item.soldCount||0} sold</div>`)
     : (item.maxPurchases>0 ? `<div class="prod-qty" style="color:${soldOut?'var(--red)':'inherit'}">${soldOut?'Sold Out':`${Math.max(0,item.maxPurchases-(item.soldCount||0))} of ${item.maxPurchases} left`}</div>` : '');
   const imgHtml = item.picture
     ? `<div class="prod-img"><img src="${item.picture}" alt="${esc(item.title)}" loading="lazy" onerror="this.parentElement.outerHTML='<div class=\\'prod-img-ph\\'>${isTool?"<svg class='icon i-wrench' aria-hidden='true'><use href='#i-wrench'/></svg>":(isFolder?"<svg class='icon i-folder' aria-hidden='true'><use href='#i-folder'/></svg>":"<svg class='icon i-package' aria-hidden='true'><use href='#i-package'/></svg>")}</div>'"/></div>`
@@ -1781,7 +1781,7 @@ function renderCard(item) {
           <div class="prod-price">${priceHtml}</div>
           <div class="prod-meta">
             ${(!isTool && avg)?`<div class="prod-rating"><svg class="icon i-star" aria-hidden="true"><use href="#i-star"/></svg> ${avg.toFixed(1)} (${(item.reviews||[]).length})</div>`:''}
-            <div class="prod-sold">${item.soldCount||0} sold</div>
+            ${(isTool&&!(item.toolQty>0))?'':`<div class="prod-sold" style="font-size:12px;font-weight:600">${item.soldCount||0} sold</div>`}
             ${remaining}
           </div>
         </div>

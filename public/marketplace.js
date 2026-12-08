@@ -162,3 +162,12 @@ function applyMarketFilters() {
     ? `Showing ${items.length} of ${total} listings`
     : `${total} listing${total === 1 ? '' : 's'} available`;
 }
+
+// Live "sold" counters: quietly refresh the listings every 10s so numbers climb as people buy.
+setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const d = await req('/api/logs?type=log', 'GET', null, true);
+    if (Array.isArray(d)) { allMarketLogs = d; applyMarketFilters(); }
+  } catch (e) {}
+}, 10000);

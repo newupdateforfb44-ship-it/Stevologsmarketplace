@@ -682,10 +682,15 @@ tr:hover td{background:rgba(255,255,255,.035)}
         <div class="sec-title"><svg class="icon i-folder-open" aria-hidden="true"><use href="#i-folder-open"/></svg> Categories &amp; Review Visibility</div>
         <div class="info-box">This is the fixed platform category list. Toggle "Show Reviews" per category — when off, buyers never see reviews for any log/sub-account in that category.</div>
         <div id="catFb" class="fb"></div>
+        <div class="form-row" style="margin-bottom:12px">
+          <div class="fg" style="flex:2"><label>New category (manual stocking)</label><input type="text" id="newCatName" maxlength="60" placeholder="e.g. Hacked UK, Telegram, TextPlus"/></div>
+          <div class="fg"><label>&nbsp;</label><button type="button" class="btn-gold" style="width:100%" onclick="addCategory()">Create category</button></div>
+        </div>
+        <div class="info-box">New categories are stocked by you manually: create it here, then pick it when you add a log in Marketplace 1. It appears in the customers' category filter straight away.</div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Category</th><th>Show Reviews</th></tr></thead>
-            <tbody id="categoriesBody"><tr><td colspan="2" style="text-align:center;padding:24px"><div class="spin" style="margin:0 auto"></div></td></tr></tbody>
+            <thead><tr><th>Category</th><th>Show Reviews</th><th></th></tr></thead>
+            <tbody id="categoriesBody"><tr><td colspan="3" style="text-align:center;padding:24px"><div class="spin" style="margin:0 auto"></div></td></tr></tbody>
           </table>
         </div>
       </div>
@@ -3968,9 +3973,28 @@ async function loadRestockDemand() {
     list.innerHTML = rows.map(r => `
       <div class="rd-row" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg3);border-radius:8px;margin-bottom:6px">
         <div><strong>${esc(r.logTitle||'Untitled')}</strong><br/><small style="color:var(--t2)">Last request: ${new Date(r.lastRequestedAt).toLocaleDateString('en-NG',{day:'numeric',month:'short'})}</small></div>
-        <span class="badge b-gold">${r.count} waiting</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <span class="badge b-gold">${r.count} waiting</span>
+          <button type="button" class="btn-gold" style="padding:5px 10px;font-size:12px" onclick="replyRestock('${r._id}','${esc(r.logTitle||'').replace(/'/g,"\\'")}',${r.count})">Reply</button>
+          <button type="button" style="padding:5px 10px;font-size:12px;border-radius:8px;border:1px solid var(--red,#e74c3c);background:transparent;color:var(--red,#e74c3c);cursor:pointer" onclick="removeRestock('${r._id}','${esc(r.logTitle||'').replace(/'/g,"\\'")}')">Remove</button>
+        </div>
       </div>`).join('');
   } catch(e) { sec.style.display = 'none'; }
+}
+async function replyRestock(logId, title, count) {
+  const msg = prompt('Reply to the ' + count + ' customer(s) waiting for "' + title + '". It goes to their Messages:', 'Good news! "' + title + '" has been restocked. Open the marketplace to buy.');
+  if (!msg || !msg.trim()) return;
+  const clear = confirm('Message will be sent to ' + count + ' customer(s).\n\nOK = send AND remove them from the waiting list\nCancel = send and keep them waiting');
+  try {
+    const r = await aFetch('/api/admin/restock-requests/' + logId + '/reply', 'POST', { message: msg.trim(), remove: clear });
+    alert('Sent to ' + r.sent + ' customer(s).' + (r.removed ? ' Removed from the waiting list.' : ''));
+    loadRestockDemand();
+  } catch (e) { alert('Error: ' + e.message); }
+}
+async function removeRestock(logId, title) {
+  if (!confirm('Remove all waiting requests for "' + title + '"?')) return;
+  try { await aFetch('/api/admin/restock-requests/' + logId, 'DELETE'); loadRestockDemand(); }
+  catch (e) { alert('Error: ' + e.message); }
 }
 async function loadLogs() {
   const list=document.getElementById('logsBody');
@@ -4291,15 +4315,28 @@ async function loadCategories() {
     if (!cats || !Array.isArray(cats)) throw new Error('Invalid response');
     if (!cats.length) { tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:var(--t2);padding:24px">No categories found.</td></tr>'; return; }
     tbody.innerHTML = cats.map(c => `<tr>
-      <td><strong>${esc(c.name)}</strong></td>
+      <td><strong>${esc(c.name)}</strong>${c.manualStock ? ' <span class="badge b-gold">Manual stock</span>' : ''}</td>
       <td><label style="display:flex;align-items:center;gap:6px;cursor:pointer">
         <input type="checkbox" ${c.showReviews ? 'checked' : ''} onchange="toggleCategoryReviews('${c._id}',this.checked)"/> ${c.showReviews ? 'Shown' : 'Hidden'}
       </label></td>
+      <td>${c.custom ? `<button type="button" style="padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--red,#e74c3c);background:transparent;color:var(--red,#e74c3c);cursor:pointer" onclick="deleteCategory('${c._id}','${esc(c.name).replace(/'/g,"\\'")}')">Delete</button>` : ''}</td>
     </tr>`).join('');
   } catch (e) { 
     const msg = e.message.includes('Access denied') ? 'You must log in as admin to manage categories' : e.message;
     tbody.innerHTML = `<tr><td colspan="2" style="color:var(--red);padding:16px"><svg class="icon i-alert-triangle" aria-hidden="true"><use href="#i-alert-triangle"/></svg> ${msg}</td></tr>`;
   }
+}
+async function addCategory() {
+  const inp = document.getElementById('newCatName');
+  const name = (inp.value || '').trim();
+  if (!name) { alert('Type a category name first'); return; }
+  try { await aFetch('/api/admin/categories', 'POST', { name, manualStock: true }); inp.value = ''; loadCategories(); loadCategoriesIntoSelects(); }
+  catch (e) { alert('Error: ' + e.message); }
+}
+async function deleteCategory(id, name) {
+  if (!confirm('Delete category "' + name + '"?')) return;
+  try { await aFetch('/api/admin/categories/' + id, 'DELETE'); loadCategories(); loadCategoriesIntoSelects(); }
+  catch (e) { alert('Error: ' + e.message); }
 }
 async function toggleCategoryReviews(id, checked) {
   try { await aFetch(`/api/admin/categories/${id}`, 'PUT', { showReviews: checked }); loadCategories(); }

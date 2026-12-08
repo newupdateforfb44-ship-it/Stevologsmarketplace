@@ -147,3 +147,12 @@ function applyToolsFilters() {
     ? `Showing ${items.length} of ${total} tools`
     : `${total} tool${total === 1 ? '' : 's'} available`;
 }
+
+// Live "sold" counters: quietly refresh the tools every 10s so numbers climb as people buy.
+setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const d = await req('/api/logs?type=tool', 'GET', null, true);
+    if (Array.isArray(d)) { allTools = d; applyToolsFilters(); }
+  } catch (e) {}
+}, 10000);
