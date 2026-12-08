@@ -45,7 +45,9 @@
 
   function stockText(u) {
     if (u.soldOut) return '<span class="soldout">Sold out</span>';
-    return u.qty > 0 ? '<span class="stock">' + u.remaining + ' left</span>' : '<span class="stock">Unlimited</span>';
+    if (u.qty > 0) return '<span class="stock">' + u.remaining + ' left</span>';
+    // Unlimited items: show a running count — 1 sold, 2 sold, 3 sold...
+    return '<span class="stock sold-live" data-sold="' + esc(u.id) + '">' + (u.soldCount || 0) + ' sold</span>';
   }
 
   function renderList() {
@@ -115,4 +117,16 @@
 
   loadList();
   loadHistory();
+
+  // Live sold counter: refresh quietly every 8s so buyers watch it climb.
+  setInterval(function () {
+    if (document.hidden) return;
+    api('/api/updates').then(function (d) {
+      items = d;
+      renderList();
+      d.forEach(function (u) {
+        document.querySelectorAll('#sheet [data-sold="' + u.id + '"]').forEach(function (el) { el.textContent = (u.soldCount || 0) + ' sold'; });
+      });
+    }).catch(function () {});
+  }, 8000);
 })();
