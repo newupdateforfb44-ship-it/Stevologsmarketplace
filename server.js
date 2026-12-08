@@ -513,6 +513,8 @@ const userSchema = new mongoose.Schema({
 const categorySchema = new mongoose.Schema({
  name: { type: String, required: true, unique: true, trim: true },
  showReviews: { type: Boolean, default: true }, // if false, reviews are hidden for every log in this category
+ custom: { type: Boolean, default: false },      // created by the admin (survives the startup category sync)
+ manualStock: { type: Boolean, default: false }, // admin stocks this category by hand
  createdAt: { type: Date, default: Date.now }
 });
 const subAccountSchema = new mongoose.Schema({
@@ -3064,6 +3066,28 @@ app.put('/api/admin/categories/:id', adminAuth, async (req, res) => {
  res.json(cat);
  } catch (e) { res.status(500).json({ error: e.message }); }
 });
+// Admin: create a Marketplace 1 category that the admin stocks manually.
+app.post('/api/admin/categories', adminAuth, async (req, res) => {
+ try {
+ const name = String(req.body.name || '').trim().slice(0, 60);
+ if (!name) return res.status(400).json({ error: 'Category name is required' });
+ const exists = await Category.findOne({ name: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i') });
+ if (exists) return res.status(400).json({ error: 'A category with that name already exists' });
+ const cat = await Category.create({ name, showReviews: true, custom: true, manualStock: req.body.manualStock !== false });
+ res.json(cat);
+ } catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.delete('/api/admin/categories/:id', adminAuth, async (req, res) => {
+ try {
+ const cat = await Category.findById(req.params.id);
+ if (!cat) return res.status(404).json({ error: 'Not found' });
+ if (!cat.custom) return res.status(400).json({ error: 'Built-in categories cannot be deleted' });
+ const used = await Log.countDocuments({ category: cat.name });
+ if (used) return res.status(400).json({ error: `${used} listing(s) still use this category — move or delete them first` });
+ await Category.deleteOne({ _id: cat._id });
+ res.json({ ok: true });
+ } catch (e) { res.status(500).json({ error: e.message }); }
+});
 const FIXED_CATEGORIES = [
  'Gmail',
  'TikTok',
@@ -3081,7 +3105,7 @@ async function seedDefaultCategories() {
  await Category.findOneAndUpdate({ name }, { $setOnInsert: { name, showReviews: true } }, { upsert: true });
  }
  await Log.updateMany({ category: 'Texting Apps (TextPlus, NextPlus, Google Voice, TextNow, etc.)' }, { $set: { category: 'Texting App' } });
- await Category.deleteMany({ name: { $nin: FIXED_CATEGORIES } });
+ await Category.deleteMany({ name: { $nin: FIXED_CATEGORIES }, custom: { $ne: true } });
 }
 seedDefaultCategories().catch(() => {});
 app.get('/api/banks', async (req, res) => {
@@ -5660,6 +5684,26 @@ app.get('/api/admin/restock-requests', anyAdminAuth, async (req, res) => {
  ]);
  res.json(grouped);
  } catch (e) { res.status(500).json({ error: 'Failed to load restock requests' }); }
+});
+// Remove all "Notify Me" requests for one listing.
+app.delete('/api/admin/restock-requests/:logId', anyAdminAuth, async (req, res) => {
+ try {
+ const r = await RestockRequest.deleteMany({ logId: req.params.logId });
+ res.json({ ok: true, removed: r.deletedCount || 0 });
+ } catch (e) { res.status(500).json({ error: 'Failed to remove requests' }); }
+});
+// Reply to everyone waiting on a listing (lands in each customer's Messages), optionally clearing the list.
+app.post('/api/admin/restock-requests/:logId/reply', anyAdminAuth, async (req, res) => {
+ try {
+ const text = String(req.body.message || '').trim().slice(0, 2000);
+ if (!text) return res.status(400).json({ error: 'Type a reply first' });
+ const reqs = await RestockRequest.find({ logId: req.params.logId }).select('userId');
+ if (!reqs.length) return res.status(404).json({ error: 'No one is waiting on this listing' });
+ const senderName = req.subAdmin?.name || 'Stevelogsmarketplace Support';
+ await SupportMessage.insertMany(reqs.map(r => ({ userId: r.userId, sender: 'admin', senderName, text, readByAdmin: true })));
+ if (req.body.remove) await RestockRequest.deleteMany({ logId: req.params.logId });
+ res.json({ ok: true, sent: reqs.length, removed: !!req.body.remove });
+ } catch (e) { res.status(500).json({ error: 'Failed to send reply' }); }
 });
 app.get('/api/admin/inventory-breakdown', adminAuth, async (req, res) => {
  try {
