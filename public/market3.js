@@ -69,7 +69,7 @@ function m3Card(item) {
       <div class="prod-desc" style="white-space:pre-line;max-height:72px;overflow:hidden;text-overflow:ellipsis">${esc(item.description || 'Instant delivery after purchase.')}</div>
       <div class="prod-footer">
         <div class="prod-price">${out ? '<span style="color:var(--red)">Sold Out</span>' : P(item.price)}</div>
-        <div class="prod-meta"><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#2ecc71)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
+        <div class="prod-meta"><div class="prod-sold" style="font-size:12px;font-weight:600">${item.sold || 0} sold</div><div class="prod-qty" style="color:${out ? 'var(--red)' : 'var(--green,#2ecc71)'}">${out ? 'Sold Out' : item.stock + ' available'}</div></div>
       </div>
       <button class="prod-select-btn" ${out ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''} onclick="m3Open(${item.id})">${out ? 'Sold Out' : '<svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg> Buy Now'}</button>
     </div></div></div>`;

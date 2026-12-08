@@ -1781,7 +1781,7 @@ function renderCard(item) {
           <div class="prod-price">${priceHtml}</div>
           <div class="prod-meta">
             ${(!isTool && avg)?`<div class="prod-rating"><svg class="icon i-star" aria-hidden="true"><use href="#i-star"/></svg> ${avg.toFixed(1)} (${(item.reviews||[]).length})</div>`:''}
-            ${(isTool&&!(item.toolQty>0))?'':`<div class="prod-sold" style="font-size:12px;font-weight:600">${item.soldCount||0} sold</div>`}
+            <div class="prod-sold" style="font-size:12px;font-weight:600">${item.soldCount||0} sold</div>
             ${remaining}
           </div>
         </div>

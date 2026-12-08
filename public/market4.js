@@ -95,6 +95,7 @@
     var out = !i.inStock, inCart = cart[i.id] || 0, max = Math.min(i.stock, 100);
     return '<div class="m4-card"><div class="m4-card-head"><div class="m4-card-title">' + E(i.title) + '</div><div class="m4-card-price">' + money(i.price) + '</div></div>' +
       '<div class="m4-card-desc">' + E(i.description || 'Instant delivery after purchase.') + '</div>' +
+      '<div class="m4-card-stock">' + (i.sold || 0) + ' sold</div>' +
       '<div class="m4-card-stock" style="color:' + (out ? '#e74c3c' : '#2ecc71') + '">' + (out ? 'Sold out' : i.stock + ' available') + '</div>' +
       (out ? '' : '<div class="m4-card-act"><div class="m4-qty"><button type="button" data-step="-1" data-id="' + i.id + '" aria-label="Less">−</button><input type="number" inputmode="numeric" min="1" max="' + max + '" value="' + (inCart || 1) + '" id="q' + i.id + '"/><button type="button" data-step="1" data-id="' + i.id + '" aria-label="More">+</button></div>' +
         '<button type="button" class="m4-add' + (inCart ? ' in' : '') + '" data-add="' + i.id + '">' + (inCart ? 'Update cart' : 'Add to cart') + '</button></div>') + '</div>';
