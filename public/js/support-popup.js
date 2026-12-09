@@ -6,7 +6,7 @@
   var title = me.getAttribute('data-title') || 'Need something else?';
   var text = me.getAttribute('data-text') || 'Contact support for more.';
   var waText = me.getAttribute('data-wa') || 'Hello, I need help.';
-  var link = 'https://wa.me/2348128358120?text=' + encodeURIComponent(waText);
+  var link = 'https://wa.me/2348152784536?text=' + encodeURIComponent(waText);
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
