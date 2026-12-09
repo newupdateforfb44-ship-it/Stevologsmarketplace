@@ -2794,6 +2794,7 @@ app.post('/api/logs/buy/:id', auth, async (req, res) => {
      freshLog.subAccounts.forEach(sa => { if (!sa.sold) sa.label = `Account ${labelIdx++}`; });
      await freshLog.save();
    }
+ await Log.updateOne({ _id: log._id }, { $inc: { soldCount: 1 } }).catch(() => {});
    return res.json({
      message: 'Purchase successful!', newBalance: updatedUser.balance,
      logDetails: sub.details || '', toolLink: sub.toolLink || '',
@@ -2943,6 +2944,7 @@ app.post('/api/logs/buy-multi/:id', auth, async (req, res) => {
     remaining.forEach((sa, idx) => { sa.label = `Account ${idx + 1}`; });
     freshLog.subAccounts = remaining;
     await freshLog.save();
+ await Log.updateOne({ _id: log._id }, { $inc: { soldCount: claimedSubs.length } }).catch(() => {});
     res.json({ message: `${claimedSubs.length} accounts purchased!`, newBalance: user.balance, total, items: purchasedItems });
   } catch (e) {
     for (const rid of claimedIds) {
@@ -5175,6 +5177,7 @@ app.post('/api/v1/buy/:id', apiKeyAuth, async (req, res) => {
  await Transaction.create({ userId: user._id, type: 'purchase', amount: sub.price, description: `Purchased via API: ${log.title} — ${sub.label}`, status: 'success' });
  await creditReferralCommission(user, sub.price, `${log.title} — ${sub.label}`);
  checkAndAwardBadges(user._id).catch(() => {});
+ await Log.updateOne({ _id: log._id }, { $inc: { soldCount: 1 } }).catch(() => {});
  return res.json({
  message: 'Purchase successful', newBalance: user.balance, purchaseId: purchaseRecord._id, purchasedAt: purchaseRecord.purchasedAt,
  itemPrice: sub.price, totalCharged: sub.price,
@@ -5265,6 +5268,7 @@ app.post('/api/v1/buy-multi/:id', apiKeyAuth, async (req, res) => {
  await Transaction.create({ userId: user._id, type: 'purchase', amount: total, description: `Purchased ${claimedSubs.length} accounts via API: ${log.title}`, status: 'success' });
  for (const sub of claimedSubs) await creditReferralCommission(user, sub.price, `${log.title} — ${sub.label}`);
  checkAndAwardBadges(user._id).catch(() => {});
+ await Log.updateOne({ _id: log._id }, { $inc: { soldCount: claimedIds.length } }).catch(() => {});
  res.json({
  message: `${claimedSubs.length} accounts purchased`, newBalance: user.balance, totalCharged: total,
  items: newRecords.map(r => ({
