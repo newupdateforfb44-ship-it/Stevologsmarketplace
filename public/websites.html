@@ -111,7 +111,7 @@
 <script>
 (function(){
   var list=document.getElementById('list');
-  var BUY='https://wa.me/2348128358120';
+  var BUY='https://wa.me/2348152784536';
   fetch('/api/site-links').then(function(r){return r.json()}).then(function(l){var n=(l&&(l.adminPhone||l.whatsappNumber))||'';if(n){BUY='https://wa.me/'+String(n).replace(/\D/g,'')+'?text='+encodeURIComponent('Hello Stevelogsmarketplace, I want to buy a website.');document.querySelectorAll('a.btn.t[data-buy]').forEach(function(a){a.href=BUY});}}).catch(function(){});
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function safe(u){u=String(u||'');return /^https?:\/\//i.test(u)?u:'';}
