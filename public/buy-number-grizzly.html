@@ -649,7 +649,7 @@ details[open]>.how-sum{margin-bottom:6px}
       <div id="numCountryStep">
       <div class="step-label">Step 2 — Search &amp; pick the country</div>
       <div class="sugg-wrap">
-        <input class="srv-search" id="s1CountrySearch" autocomplete="off" placeholder="Type a country — USA, Canada, UK…"
+        <input class="srv-search" id="s1CountrySearch" autocomplete="off" placeholder="Type a country — USA, Mexico, Germany…"
                oninput="filterS1Countries()" onfocus="filterS1Countries()" autocorrect="off" spellcheck="false" name="s1-country-search-nofill" readonly onfocusin="this.removeAttribute('readonly')"/>
         <div class="sugg" id="s1CountrySugg"></div>
       </div>
@@ -726,7 +726,7 @@ details[open]>.how-sum{margin-bottom:6px}
       <div class="step-label">Step 2 — Search &amp; pick the country</div>
       <div class="sugg-wrap">
         <input class="srv-search" id="g2CountrySearch" autocomplete="off"
-               placeholder="Type a country — Nigeria, USA, India…"
+               placeholder="Type a country — USA, Mexico, Germany…"
                oninput="filterG2Countries()" onfocus="filterG2Countries()" disabled/>
         <div class="sugg" id="g2CountrySugg"></div>
       </div>
@@ -994,7 +994,7 @@ function onNovaServerChange() {
   const countrySelect = document.getElementById('numCountrySelect');
   countrySelect.disabled = !selectedNovaServerId;
   document.getElementById('s1CountrySearch').disabled = !selectedNovaServerId;
-  document.getElementById('s1CountrySearch').placeholder = selectedNovaServerId ? 'Type a country — UK, Ghana, India…' : 'Select a server first';
+  document.getElementById('s1CountrySearch').placeholder = selectedNovaServerId ? 'Type a country — USA, Mexico, Germany…' : 'Select a server first';
   // USA servers only sell USA numbers: skip the country step and go straight to services.
   if (countryStep) countryStep.style.display = isUsa ? 'none' : '';
   if (svcLabel) svcLabel.textContent = isUsa ? 'Step 2 — Search & pick the service' : 'Step 3 — Search & pick the service';

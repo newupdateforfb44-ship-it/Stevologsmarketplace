@@ -319,6 +319,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     <div class="ad-step" data-s="2" hidden>
       <div class="ad-panel"><h3>What type of ADS?</h3><p class="sub">Choose the one that fits what you are advertising.</p>
         <div class="ad-chips" id="types"></div>
+        <div class="ad-f" id="typeOtherBox" data-f="typeOther" hidden style="margin-top:14px"><label for="typeOther">Type the kind of ADS</label><input id="typeOther" maxlength="60" autocomplete="off" placeholder="e.g. Church event, Wedding, Car rental"><div class="err">Please type the kind of ADS you want to post.</div></div>
         <div class="ad-f bad" style="margin:10px 0 0"><div class="err" id="errType">Please select the type of ADS.</div></div>
       </div>
     </div>
@@ -465,7 +466,7 @@ function updateNext(){
 function bad(name,on){var f=document.querySelector('[data-f="'+name+'"]');if(f)f.classList.toggle('bad',!!on);return !on}
 function validate(n){
   if(n===1){$('errCat').style.display=S.cat?'none':'block';return !!S.cat}
-  if(n===2){$('errType').style.display=S.type?'none':'block';return !!S.type}
+  if(n===2){$('errType').style.display=S.type?'none':'block';if(!S.type)return false;if(isOther()){var ok=$('typeOther').value.trim().length>=3;bad('typeOther',!ok);return ok}return true}
   if(n===3)return S.days>=1&&S.days<=S.maxDays;
   if(n===4){var t=$('title').value.trim().length>=2;var im=S.files.length>0;bad('title',!t);bad('image',!im);if(!im)$('errImg').textContent='Please upload at least one picture.';return t&&im}
   if(n===5){var d=$('description').value.trim().length>=10;bad('description',!d);answers().forEach(function(a){if(!bad('f_'+a.key,a.required&&a.value.length<2))d=false});return d}
@@ -477,7 +478,7 @@ function contactError(){
   var v=$('contact').value.trim(),k=S.method.kind;
   if(v.length<3)return 'Please enter your contact details.';
   var dg=v.replace(/\D/g,'').length;
-  if(k==='phone'&&(dg<7||dg>16))return 'Enter a valid '+S.method.name+' number (with country code if outside Nigeria).';
+  if(k==='phone'&&(dg<7||dg>16))return 'Enter a valid '+S.method.name+' number (include the country code).';
   if(k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Please enter a valid email address.';
   return '';
 }
@@ -493,8 +494,10 @@ function icon(v){return /^(\/|https?:)/.test(v||'')?'<img src="'+esc(v)+'" alt="
 function renderCats(){
   $('cats').innerHTML=S.cats.map(function(c){return '<button type="button" class="ad-cat'+(S.cat&&S.cat.id===c.id?' on':'')+'" data-id="'+esc(c.id)+'"><div class="em">'+icon(c.icon)+'</div><div class="tx"><b>'+esc(c.name)+'</b><small>'+esc(c.description)+'</small></div></button>'}).join('')||'<div class="ad-empty">No platforms are available yet.</div>';
 }
-function renderTypes(){$('types').innerHTML=S.types.map(function(t){return '<button type="button" class="ad-chip'+(S.type===t?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')}
-$('types').addEventListener('click',function(e){var b=e.target.closest('.ad-chip');if(!b)return;S.type=b.getAttribute('data-t');$('errType').style.display='none';renderTypes()});
+function isOther(){return /^other/i.test(S.type||'')}
+function typeLabel(){return isOther()?('Other: '+($('typeOther').value.trim()||'—')):S.type}
+function renderTypes(){$('typeOtherBox').hidden=!isOther();$('types').innerHTML=S.types.map(function(t){return '<button type="button" class="ad-chip'+(S.type===t?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')}
+$('types').addEventListener('click',function(e){var b=e.target.closest('.ad-chip');if(!b)return;S.type=b.getAttribute('data-t');$('errType').style.display='none';renderTypes();if(isOther())setTimeout(function(){$('typeOther').focus()},50)});
 $('cats').addEventListener('click',function(e){var b=e.target.closest('.ad-cat');if(!b)return;S.cat=S.cats.filter(function(c){return c.id===b.getAttribute('data-id')})[0]||null;$('errCat').style.display='none';renderCats();renderDur();renderFields()});
 function renderFields(){
   $('pfields').innerHTML=((S.cat&&S.cat.fields)||[]).map(function(f){return '<div class="ad-f" data-f="f_'+f[0]+'"><label for="f_'+f[0]+'">'+esc(f[1])+(f[3]?'':' <span>(optional)</span>')+'</label><input id="f_'+f[0]+'" maxlength="200" placeholder="'+esc(f[2])+'"><div class="err">Please fill this in.</div></div>'}).join('');
@@ -522,7 +525,7 @@ $('methods').addEventListener('click',function(e){
   var b=e.target.closest('.ad-chip');if(!b)return;S.method=S.methods[+b.getAttribute('data-i')];bad('method',false);renderMethods();
   var k=S.method.kind,inp=$('contact');
   $('contactLbl').textContent=k==='phone'?S.method.name+' number':k==='email'?'Email address':k==='handle'?S.method.name+' username or number':S.method.name+' contact details';
-  inp.placeholder=k==='phone'?'e.g. 08012345678 or +2348012345678':k==='email'?'you@example.com':k==='handle'?'e.g. @username or phone number':'Enter your contact details';
+  inp.placeholder=k==='phone'?'Enter your '+S.method.name+' number with country code':k==='email'?'you@example.com':k==='handle'?'e.g. @username or phone number':'Enter your contact details';
   inp.setAttribute('inputmode',k==='phone'?'tel':k==='email'?'email':'text');inp.focus();
 });
 
@@ -563,12 +566,12 @@ $('contact').addEventListener('input',function(){if(!contactError())bad('contact
 function renderPreview(){
   var m=S.method||{};
   $('preview').innerHTML=S.files.map(function(p){return '<img src="'+p.url+'" alt="Your advertisement picture">'}).join('')+
-    '<div class="bd"><span class="tag">'+esc(S.cat.name+' · '+S.type)+'</span><h4>'+esc($('title').value.trim())+'</h4><p>'+esc($('description').value.trim())+'</p>'+
+    '<div class="bd"><span class="tag">'+esc(S.cat.name+' · '+typeLabel())+'</span><h4>'+esc($('title').value.trim())+'</h4><p>'+esc($('description').value.trim())+'</p>'+
     '<div class="ct"><span>🗓️ Runs for '+S.days+' day'+(S.days>1?'s':'')+'</span>'+answers().filter(function(a){return a.value}).map(function(a){return '<span>'+esc(a.label+': '+a.value)+'</span>'}).join('')+($('extra').value.trim()?'<span>ℹ️ '+esc($('extra').value.trim())+'</span>':'')+'<span>'+esc(m.name||'')+': '+esc($('contact').value.trim())+'</span></div></div>';
 }
 function renderPay(){
   var p=total();
-  $('paySum').innerHTML='<div class="ad-sum"><span>Platform</span><b>'+esc(S.cat.name)+'</b></div><div class="ad-sum"><span>Type of ADS</span><b>'+esc(S.type)+'</b></div><div class="ad-sum"><span>Duration</span><b>'+S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price)+'</b></div><div class="ad-sum"><span>Advertisement</span><b>'+esc($('title').value.trim())+'</b></div><div class="ad-sum"><span>Wallet balance</span><b>'+money(S.balance)+'</b></div><div class="ad-sum tot"><span>Advertisement fee</span><b>'+money(p)+'</b></div>';
+  $('paySum').innerHTML='<div class="ad-sum"><span>Platform</span><b>'+esc(S.cat.name)+'</b></div><div class="ad-sum"><span>Type of ADS</span><b>'+esc(typeLabel())+'</b></div><div class="ad-sum"><span>Duration</span><b>'+S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price)+'</b></div><div class="ad-sum"><span>Advertisement</span><b>'+esc($('title').value.trim())+'</b></div><div class="ad-sum"><span>Wallet balance</span><b>'+money(S.balance)+'</b></div><div class="ad-sum tot"><span>Advertisement fee</span><b>'+money(p)+'</b></div>';
   var low=$('payLow');
   if(S.balance<p){low.style.display='block';low.innerHTML='Your wallet balance is too low for this advertisement. You need <b>'+money(p-S.balance)+'</b> more. Please fund your wallet, then come back to submit.<br><a href="/deposit">Fund wallet</a>'}
   else low.style.display='none';
@@ -579,7 +582,7 @@ function submit(){
   for(var i=1;i<=6;i++){if(!validate(i)){showStep(i);return}}
   S.busy=true;updateNext();
   var fd=new FormData();
-  fd.append('clientRef',S.clientRef);fd.append('categoryId',S.cat.id);fd.append('adType',S.type);fd.append('days',String(S.days));fd.append('title',$('title').value.trim());
+  fd.append('clientRef',S.clientRef);fd.append('categoryId',S.cat.id);fd.append('adType',S.type);if(isOther())fd.append('adTypeCustom',$('typeOther').value.trim());fd.append('days',String(S.days));fd.append('title',$('title').value.trim());
   fd.append('description',$('description').value.trim());answers().forEach(function(a){fd.append('f_'+a.key,a.value)});fd.append('extra',$('extra').value.trim());
   fd.append('contactMethod',S.method.name);fd.append('contactDetails',$('contact').value.trim());S.files.forEach(function(p){fd.append('images',p.file)});
   api('/api/adsub/submit',{method:'POST',body:fd}).then(function(d){
@@ -600,7 +603,7 @@ function submit(){
   });
 }
 function resetForm(){
-  S.busy=false;S.cat=null;S.days=1;S.method=null;S.type='';S.files.forEach(function(p){URL.revokeObjectURL(p.url)});S.files=[];S.clientRef=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
+  S.busy=false;S.cat=null;S.days=1;S.method=null;S.type='';$('typeOther').value='';$('typeOtherBox').hidden=true;S.files.forEach(function(p){URL.revokeObjectURL(p.url)});S.files=[];S.clientRef=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
   try{sessionStorage.setItem('ad_ref',S.clientRef)}catch(e){}
   ['title','description','extra','contact','file'].forEach(function(i){$(i).value=''});$('descCnt').textContent='0';
   renderThumbs();renderTypes();renderCats();renderDur();renderFields();renderMethods();showStep(1);

@@ -373,66 +373,12 @@
     </div>
   </div>
 
-  <!-- IMPORTANT / RESTOCK NOTIFICATIONS -->
-  <section class="dsh-card" id="dshAlertsCard" style="display:none">
-    <div class="dsh-card-head">
-      <div class="dsh-card-title">Important notifications</div>
-      <a class="dsh-card-link" href="/notifications">View all →</a>
-    </div>
-    <div class="dsh-alerts" id="dshAlerts"></div>
-  </section>
-
-  <!-- TRUST STATS (compact — members / listings / verified / instant / visitors / active now) -->
+  <!-- LIVE CUSTOMERS / VISITORS -->
   <div class="dsh-card">
-    <div class="dsh-stats-grid" id="dshStats">
-      <div class="dsh-stat-cell"><div class="dsh-stat-num" id="dshStatMembers">—</div><div class="dsh-stat-label">Members</div></div>
-      <div class="dsh-stat-cell"><div class="dsh-stat-num" id="dshStatListings">—</div><div class="dsh-stat-label">Listings</div></div>
-      <div class="dsh-stat-cell"><div class="dsh-stat-num">100%</div><div class="dsh-stat-label">Verified</div></div>
-      <div class="dsh-stat-cell"><div class="dsh-stat-num"><svg><use href="#i-zap"/></svg></div><div class="dsh-stat-label">Instant</div></div>
+    <div class="dsh-stats-grid" id="dshStats" style="grid-template-columns:repeat(2,minmax(0,1fr)) !important">
       <div class="dsh-stat-cell"><div class="dsh-stat-num" id="dshStatVisitors">—</div><div class="dsh-stat-label">Visitors</div></div>
       <div class="dsh-stat-cell"><div class="dsh-stat-num" id="dshStatActive">—</div><div class="dsh-stat-label"><span class="dsh-stat-dot"></span>Active Now</div></div>
     </div>
-  </div>
-
-  <!-- RECENT ACTIVITY -->
-  <div class="dsh-card">
-    <div class="dsh-card-head">
-      <div class="dsh-card-title">Recent Activity</div>
-      <a class="dsh-card-link" href="/transactions">See all →</a>
-    </div>
-    <div id="dshActivity"><div class="dsh-empty">Loading your latest activity…</div></div>
-  </div>
-
-  <!-- CONTACT & SUPPORT -->
-  <div class="dsh-card" style="margin-top:14px">
-    <div class="dsh-card-head">
-      <div class="dsh-card-title">Contact &amp; Support</div>
-    </div>
-    <div class="dsh-contact-grid" id="dshContactGrid">
-      <a class="dsh-contact-item" href="/support">
-        <div class="dsh-contact-icon svc-teal"><svg><use href="#i-headset"/></svg></div> Support
-      </a>
-      <a class="dsh-contact-item" id="dshContactAdmin" href="#" target="_blank" rel="noopener">
-        <div class="dsh-contact-icon svc-emerald"><svg><use href="#i-message-circle"/></svg></div> WhatsApp Support
-      </a>
-      <a class="dsh-contact-item" id="dshContactChannel" href="#" target="_blank" rel="noopener">
-        <div class="dsh-contact-icon svc-blue"><svg><use href="#i-bell"/></svg></div> Channel
-      </a>
-      <a class="dsh-contact-item" id="dshContactGroup" href="#" target="_blank" rel="noopener">
-        <div class="dsh-contact-icon svc-violet"><svg><use href="#i-users"/></svg></div> Community
-      </a>
-    </div>
-  </div>
-
-  <!-- PROMO STRIP -->
-  <div class="dsh-promo">
-    <div class="dsh-promo-text">
-      <small>Everything in one place</small>
-      <strong>Buy logs, numbers &amp; boosts faster</strong>
-    </div>
-    <a class="dsh-promo-btn" href="/marketplace">
-      Browse <svg><use href="#i-arrow-right-line"/></svg>
-    </a>
   </div>
 </div>
 
@@ -593,47 +539,7 @@
       const num=d.count||0;
       const el=document.getElementById('dshNotifNum');
       if(el&&num>0){ el.textContent=num>99?'99+':num; el.style.display='flex'; }
-      const important=(d.items||[]).filter(n=>n.type==='announcement' && (n.unread || n.level==='urgent' || n.level==='warning' || /restock|restocked|stock/i.test((n.title||'')+' '+(n.message||'')))).slice(0,4);
-      const card=document.getElementById('dshAlertsCard');
-      const list=document.getElementById('dshAlerts');
-      if(card&&list&&important.length){
-        card.style.display='block';
-        list.innerHTML=important.map(n=>'<a class="dsh-alert '+esc(n.level||'info')+'" href="'+esc(n.link||'/notifications')+'"><span class="dsh-alert-icon">'+(/restock|stock/i.test((n.title||'')+' '+(n.message||''))?'📦':'🔔')+'</span><span class="dsh-alert-body"><span class="dsh-alert-title">'+esc(n.title)+'</span><span class="dsh-alert-msg">'+esc(n.message)+'</span></span></a>').join('');
-      }
     } catch{}
-  }
-
-  // ── Load recent activity ─────────────────────────────────────
-  async function loadActivity(){
-    const el=document.getElementById('dshActivity');
-    try{
-      const txns=await apiFetch('/api/user/transactions');
-      const list=Array.isArray(txns)?txns.slice(0,2):(txns.transactions||[]).slice(0,2);
-      if(!list.length){ el.innerHTML='<div class="dsh-empty">No activity yet — make your first deposit!</div>'; return; }
-      el.innerHTML=list.map(t=>{
-        const isDebit=t.type==='purchase'||t.type==='tool_purchase'||t.type==='number_purchase'||t.type==='boost_purchase'||t.type==='debit';
-        const isCredit=t.type==='deposit'||t.type==='admin_credit'||t.type==='referral'||t.type==='credit';
-        const iconClass=isDebit?'debit':isCredit?'deposit':'purchase';
-        const emoji=isDebit?'🛒':isCredit?'⬇️':'💳';
-        const amtClass=isDebit?'debit':'credit';
-        const amtPfx=isDebit?'-':'+';
-        const date=new Date(t.createdAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-        const statusClass=t.status==='success'||t.status==='completed'?'ok':'fail';
-        return '<div class="dsh-activity-row">'
-          +'<div class="dsh-activity-icon '+iconClass+'">'+emoji+'</div>'
-          +'<div class="dsh-activity-info">'
-          +'<div class="dsh-activity-name">'+esc(t.description||t.type||'Transaction')+'</div>'
-          +'<div class="dsh-activity-date">'+esc(date)+'</div>'
-          +'</div>'
-          +'<div style="text-align:right">'
-          +'<div class="dsh-activity-amt '+amtClass+'">'+amtPfx+'₦'+fmt(t.amount)+'</div>'
-          +'<span class="dsh-activity-status '+statusClass+'">'+(t.status||'pending')+'</span>'
-          +'</div>'
-          +'</div>';
-      }).join('');
-    }catch(e){
-      el.innerHTML='<div class="dsh-empty">Could not load activity</div>';
-    }
   }
 
   // ── Trust stats strip (Members / Listings / Visitors / Active Now) ─────
@@ -641,11 +547,6 @@
   // initHome/trackVisit/loadActiveNow) — no new backend needed.
   async function loadStats(){
     const setIf=(id,val)=>{ const el=document.getElementById(id); if(el) el.textContent=val; };
-    try{
-      const stats=await apiFetch('/api/public/stats');
-      setIf('dshStatMembers', Number(stats.totalUsers||0).toLocaleString('en-NG'));
-      setIf('dshStatListings', Number((stats.activeLogs||0)+(stats.activeTools||0)).toLocaleString('en-NG'));
-    }catch{}
     try{
       const vRes=await fetch('/api/visit');
       const v=await vRes.json();
@@ -679,7 +580,6 @@
 
   // ── Init ────────────────────────────────────────────────────
   loadUser();
-  loadActivity();
   loadStats();
   loadContactLinks();
 
@@ -723,34 +623,6 @@
 </style>
 <script>
 (function(){
-  var GROUPS=[
-    {t:'Marketplaces',ico:'&#128717;',sub:'Browse & buy',items:[
-      {n:'Marketplace 1',p:'/marketplace'},
-      {n:'Marketplace 2',p:'/marketplace2'},
-      {n:'Marketplace 3',p:'/marketplace3'},
-      {n:'Marketplace 4',p:'/marketplace4'}
-    ]},
-    {t:'Buy Numbers',ico:'&#128241;',sub:'Get a number',items:[
-      {n:'Buy Number 1',p:'/buy-number-1'},
-      {n:'Buy Number 2',p:'/buy-number-2'},
-      {n:'Buy Number 3',p:'/buy-number-3'}
-    ]},
-    {t:'Boost',ico:'&#128640;',sub:'Grow your account',items:[
-      {n:'Boost 1',p:'/boost1'},
-      {n:'Boost 2',p:'/boost2'}
-    ]}
-  ];
-  var a=document.querySelector('.dsh-svc-item');
-  var host=a?(a.parentElement.closest('.dsh-card')||a.parentElement):null;
-  var last=host;
-  GROUPS.forEach(function(g){
-    var sec=document.createElement('section');
-    sec.className='dsh-card';
-    sec.innerHTML='<div class="dsh-card-head"><span class="dsh-card-title">'+g.t+'</span></div><div class="slm-box-grid">'+
-      g.items.map(function(i){return '<a class="slm-box" href="'+i.p+'"><span class="slm-box-ico">'+g.ico+'</span><span><b>'+i.n+'</b><small>'+g.sub+'</small></span></a>';}).join('')+
-      '</div>';
-    if(last&&last.parentNode){last.parentNode.insertBefore(sec,last.nextSibling);last=sec;}else{document.body.appendChild(sec);}
-  });
   // hide the contact card if it only holds contact links
   document.querySelectorAll('.dsh-contact-item').forEach(function(c){
     var box=c.closest('.dsh-card,section');
