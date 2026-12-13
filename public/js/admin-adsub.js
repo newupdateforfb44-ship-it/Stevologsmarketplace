@@ -146,12 +146,18 @@
   }
 
   /* ---------------- categories ---------------- */
+  var isUrl = function (v) { return /^(\/uploads\/|https?:\/\/)/.test(v || ''); };
   function renderCats() {
     var body = $('adsBody');
     var e = S.editCat || {};
+    var logoUrl = isUrl(e.icon) ? e.icon : '';
     body.innerHTML =
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:4px">' + (e.id ? 'Edit platform' : 'Add platform') + '</div><div style="font-size:12.5px;opacity:.7;margin-bottom:10px">Set the price for ONE day. The customer picks the number of days and the total is calculated automatically (e.g. ₦4,000 per day × 5 days = ₦20,000).</div>' +
       '<div style="display:grid;grid-template-columns:70px 1fr 140px;gap:8px;margin-bottom:8px"><input id="cIcon" style="' + inp + '" maxlength="8" placeholder="📣" value="' + esc(/^(\/|https?:)/.test(e.icon || '') ? '' : e.icon || '') + '"><input id="cName" style="' + inp + '" maxlength="60" placeholder="Platform name" value="' + esc(e.name || '') + '"><input id="cPrice" type="number" min="1" style="' + inp + '" placeholder="Price per day (₦)" value="' + esc(e.price || '') + '"></div>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><div id="cLogoPrev" style="width:44px;height:44px;border-radius:10px;border:1px dashed var(--border2,#333);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:22px">' + (isUrl(e.icon) ? '<img src="' + esc(e.icon) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : esc(e.icon || '📣')) + '</div>' +
+      '<label style="' + btn + '">Upload logo<input id="cLogo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none"></label>' +
+      '<button type="button" id="cLogoClear" style="' + btn + ';' + (isUrl(e.icon) ? '' : 'display:none') + '">Remove logo</button>' +
+      '<span style="font-size:12px;opacity:.65">Shown on the platform button in the ADS page. Max 2 MB. No logo? the emoji box above is used.</span></div>' +
       '<input id="cDesc" style="' + inp + ';margin-bottom:8px" maxlength="200" placeholder="Short description shown to customers" value="' + esc(e.description || '') + '">' +
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="font-size:13px;opacity:.8">Order</label><input id="cSort" type="number" style="' + inp + ';width:90px" value="' + esc(e.sortOrder || 0) + '">' +
       '<button type="button" id="cSave" style="' + btnP + '">' + (e.id ? 'Save changes' : 'Add platform') + '</button>' + (e.id ? '<button type="button" id="cCancel" style="' + btn + '">Cancel</button>' : '') + '</div></div>' +
@@ -164,12 +170,28 @@
           '<button type="button" data-cd="' + esc(c.id) + '" style="' + btn + '">Delete</button></div>';
       }).join('');
     $('cSave').onclick = async function () {
-      var b = { icon: $('cIcon').value, name: $('cName').value, price: $('cPrice').value, description: $('cDesc').value, sortOrder: $('cSort').value };
+      var b = { icon: logoUrl || $('cIcon').value, name: $('cName').value, price: $('cPrice').value, description: $('cDesc').value, sortOrder: $('cSort').value };
       try {
         if (e.id) await call('PUT', '/api/admin/adsub/categories/' + e.id, b); else await call('POST', '/api/admin/adsub/categories', b);
         S.editCat = null; say('Platform saved.'); window.adsAdmLoad();
       } catch (er) { say(er.message, true); }
     };
+    $('cLogo').onchange = async function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (f.size > 2 * 1024 * 1024) { say('Logo is too large. Maximum size is 2 MB.', true); this.value = ''; return; }
+      var fd = new FormData(); fd.append('logo', f);
+      try {
+        say('Uploading logo…');
+        var r = await fetch('/api/admin/adsub/logo', { method: 'POST', headers: hdr(false), body: fd });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(j.error || 'Upload failed');
+        logoUrl = j.url;
+        $('cLogoPrev').innerHTML = '<img src="' + esc(logoUrl) + '" alt="" style="width:100%;height:100%;object-fit:contain">';
+        $('cLogoClear').style.display = '';
+        say('Logo uploaded. Press Save to apply it.');
+      } catch (er) { say(er.message, true); }
+    };
+    $('cLogoClear').onclick = function () { logoUrl = ''; $('cLogoPrev').textContent = $('cIcon').value || '📣'; this.style.display = 'none'; $('cLogo').value = ''; };
     if ($('cCancel')) $('cCancel').onclick = function () { S.editCat = null; renderCats(); };
     body.querySelectorAll('[data-ce]').forEach(function (b) { b.onclick = function () { S.editCat = S.cats.filter(function (c) { return c.id === b.getAttribute('data-ce'); })[0]; renderCats(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
     body.querySelectorAll('[data-ct]').forEach(function (b) { b.onclick = async function () { var c = S.cats.filter(function (x) { return x.id === b.getAttribute('data-ct'); })[0]; try { await call('PUT', '/api/admin/adsub/categories/' + c.id, { active: !c.active }); window.adsAdmLoad(); } catch (er) { say(er.message, true); } }; });
