@@ -97,9 +97,9 @@
         '<input id="rejNote" style="' + inp + ';margin-bottom:8px" maxlength="500" placeholder="Reason shown to the customer (optional)">' +
         '<button type="button" data-act="rejectgo" data-id="' + esc(s.id) + '" style="' + btnP + '">Confirm reject</button> <button type="button" data-act="rejectcancel" data-id="' + esc(s.id) + '" style="' + btn + '">Cancel</button></div>' : '';
     return '<div style="' + card + '"><div style="display:flex;gap:14px;flex-wrap:wrap">' +
-      (s.imageUrl ? '<a href="' + esc(s.imageUrl) + '" target="_blank" rel="noopener"><img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" style="width:130px;height:130px;object-fit:cover;border-radius:10px;background:#000;display:block"></a>' : '') +
+      (s.imageUrls || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" loading="lazy" style="width:90px;height:90px;object-fit:cover;border-radius:10px;background:#000;display:block"></a>'; }).join('') +
       '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:16px;word-break:break-word">' + esc(s.title) + '</b>' + badge(s.status, s.statusLabel) + (s.refunded ? badge('rejected', 'Refunded') : '') + '</div>' +
-      row('Ref', s.ref) + row('Platform', s.categoryName) + (s.details || []).map(function (d) { return row(esc(d.label), d.value); }).join('') + row('Description', s.description) + row('Location', s.location) + row('Other details', s.extra) +
+      row('Ref', s.ref) + row('Type of ADS', s.adType) + row('Platform', s.categoryName) + (s.details || []).map(function (d) { return row(esc(d.label), d.value); }).join('') + row('Description', s.description) + row('Location', s.location) + row('Other details', s.extra) +
       row('Contact', s.contactMethod + ' — ' + s.contactDetails) + row('Customer', (s.customer.name || '') + (s.customer.email ? ' <' + s.customer.email + '>' : '')) +
       row('Duration', (s.days || 1) + ' day(s) × ' + naira(s.pricePerDay || s.amount) + ' per day') + row('Paid', naira(s.amount)) + row('Submitted', fmtDate(s.createdAt)) + (s.publishedAt ? row('Published', fmtDate(s.publishedAt)) + row('Ad should end', fmtDate(s.endsAt)) : '') +
       '<textarea id="note_' + esc(s.id) + '" style="' + inp + ';margin-top:8px;min-height:50px" maxlength="500" placeholder="Admin note (visible to customer if rejected)">' + esc(s.adminNote || '') + '</textarea>' +
@@ -109,7 +109,7 @@
   function find(id) { return S.subs.filter(function (x) { return x.id === id; })[0]; }
   function detailsText(s) {
     return ['ADS ' + s.ref, 'Platform: ' + s.categoryName].concat((s.details || []).map(function (d) { return d.label + ': ' + d.value; }), ['Title / name: ' + s.title, 'Description: ' + s.description, s.location ? 'Location: ' + s.location : '', s.extra ? 'Details: ' + s.extra : '',
-      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, 'Image: ' + (/^https?:/.test(s.imageUrl) ? s.imageUrl : location.origin + s.imageUrl)]).filter(Boolean).join('\n');
+      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, 'Type of ADS: ' + (s.adType || '-'), 'Pictures: ' + (s.imageUrls || []).map(function (u) { return /^https?:/.test(u) ? u : location.origin + u; }).join(' ')]).filter(Boolean).join('\n');
   }
   async function act(a, id) {
     var s = find(id); if (!s) return;
@@ -151,12 +151,12 @@
     var e = S.editCat || {};
     body.innerHTML =
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:4px">' + (e.id ? 'Edit platform' : 'Add platform') + '</div><div style="font-size:12.5px;opacity:.7;margin-bottom:10px">Set the price for ONE day. The customer picks the number of days and the total is calculated automatically (e.g. ₦4,000 per day × 5 days = ₦20,000).</div>' +
-      '<div style="display:grid;grid-template-columns:70px 1fr 140px;gap:8px;margin-bottom:8px"><input id="cIcon" style="' + inp + '" maxlength="8" placeholder="📣" value="' + esc(e.icon || '') + '"><input id="cName" style="' + inp + '" maxlength="60" placeholder="Platform name" value="' + esc(e.name || '') + '"><input id="cPrice" type="number" min="1" style="' + inp + '" placeholder="Price per day (₦)" value="' + esc(e.price || '') + '"></div>' +
+      '<div style="display:grid;grid-template-columns:70px 1fr 140px;gap:8px;margin-bottom:8px"><input id="cIcon" style="' + inp + '" maxlength="8" placeholder="📣" value="' + esc(/^(\/|https?:)/.test(e.icon || '') ? '' : e.icon || '') + '"><input id="cName" style="' + inp + '" maxlength="60" placeholder="Platform name" value="' + esc(e.name || '') + '"><input id="cPrice" type="number" min="1" style="' + inp + '" placeholder="Price per day (₦)" value="' + esc(e.price || '') + '"></div>' +
       '<input id="cDesc" style="' + inp + ';margin-bottom:8px" maxlength="200" placeholder="Short description shown to customers" value="' + esc(e.description || '') + '">' +
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="font-size:13px;opacity:.8">Order</label><input id="cSort" type="number" style="' + inp + ';width:90px" value="' + esc(e.sortOrder || 0) + '">' +
       '<button type="button" id="cSave" style="' + btnP + '">' + (e.id ? 'Save changes' : 'Add platform') + '</button>' + (e.id ? '<button type="button" id="cCancel" style="' + btn + '">Cancel</button>' : '') + '</div></div>' +
       S.cats.map(function (c) {
-        return '<div style="' + card + ';display:flex;gap:12px;align-items:center;flex-wrap:wrap;opacity:' + (c.active ? 1 : .6) + '"><div style="font-size:26px">' + esc(c.icon) + '</div>' +
+        return '<div style="' + card + ';display:flex;gap:12px;align-items:center;flex-wrap:wrap;opacity:' + (c.active ? 1 : .6) + '"><div style="font-size:26px">' + (/^(\/|https?:)/.test(c.icon || '') ? '<img src="' + esc(c.icon) + '" alt="" style="width:30px;height:30px;object-fit:contain">' : esc(c.icon)) + '</div>' +
           '<div style="flex:1;min-width:160px"><b>' + esc(c.name) + '</b> ' + (c.active ? badge('published', 'Enabled') : badge('rejected', 'Disabled')) + '<div style="font-size:13px;opacity:.7">' + esc(c.description) + '</div></div>' +
           '<b style="font-size:16px">' + naira(c.price) + ' <span style="font-weight:500;font-size:12px;opacity:.7">/ day</span></b>' +
           '<button type="button" data-ce="' + esc(c.id) + '" style="' + btn + '">Edit</button>' +
@@ -184,6 +184,7 @@
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:10px">ADS feature</div>' +
       '<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="sEnabled"' + (s.enabled ? ' checked' : '') + '> ADS submissions are open to customers</label>' +
       '<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><label style="font-size:13.5px">Longest duration a customer can choose (days)</label><input id="sMaxDays" type="number" min="1" max="365" style="' + inp + ';width:100px" value="' + esc(s.maxDays || 30) + '"></div>' +
+      '<label style="display:block;font-size:13.5px;margin-bottom:4px">Types of ADS customers can choose (one per line)</label><textarea id="sTypes" rows="7" style="' + inp + ';margin-bottom:10px">' + esc((s.adTypes || []).join('\n')) + '</textarea>' +
       '<input id="sNotice" style="' + inp + '" maxlength="300" placeholder="Optional notice shown at the top of the ADS page" value="' + esc(s.notice || '') + '"></div>' +
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:10px">Contact methods customers can choose</div><div id="mList">' +
       (s.methods || []).map(function (m, i) {
@@ -199,10 +200,10 @@
       });
       return list;
     };
-    $('mAdd').onclick = function () { s.methods = collect(); s.methods.push({ name: '', kind: 'any', active: true }); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); };
-    body.querySelectorAll('[data-mr]').forEach(function (b) { b.onclick = function () { s.methods = collect(); s.methods.splice(+b.getAttribute('data-mr'), 1); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); }; });
+    $('mAdd').onclick = function () { s.adTypes = $('sTypes').value.split('\n'); s.methods = collect(); s.methods.push({ name: '', kind: 'any', active: true }); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); };
+    body.querySelectorAll('[data-mr]').forEach(function (b) { b.onclick = function () { s.adTypes = $('sTypes').value.split('\n'); s.methods = collect(); s.methods.splice(+b.getAttribute('data-mr'), 1); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); }; });
     $('sSave').onclick = async function () {
-      try { await call('POST', '/api/admin/adsub/settings', { enabled: $('sEnabled').checked, notice: $('sNotice').value, maxDays: $('sMaxDays').value, methods: collect().filter(function (m) { return m.name && m.name.trim(); }) }); say('Settings saved.'); window.adsAdmLoad(); }
+      try { await call('POST', '/api/admin/adsub/settings', { enabled: $('sEnabled').checked, notice: $('sNotice').value, maxDays: $('sMaxDays').value, adTypes: $('sTypes').value.split('\n'), methods: collect().filter(function (m) { return m.name && m.name.trim(); }) }); say('Settings saved.'); window.adsAdmLoad(); }
       catch (er) { say(er.message, true); }
     };
   }
