@@ -2544,6 +2544,12 @@ tr:hover td{background:rgba(255,255,255,.035)}
         <div id="gdAdmRoot">Loading…</div>
       </div>
     </div>
+    <div id="tab-adsubmissions" class="tab-panel">
+      <div class="sec">
+        <div class="sec-title"><svg class="icon i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg> ADS Submissions</div>
+        <div id="adsAdmRoot">Loading…</div>
+      </div>
+    </div>
     <div id="tab-chatadmin" class="tab-panel">
       <div class="sec">
  <div class="sec-title"><svg class="icon i-plus" aria-hidden="true"><use href="#i-plus"/></svg> Create Group</div>
@@ -3084,6 +3090,7 @@ const ADMIN_NAV = [
       keywords:'notification notifications notify notice announcement announcements broadcast popup alert message post edit delete bar' },
     { tab:'sitelinks',  icon:'i-link',           label:'Contact info & links', accent:'accent-green' },
     { tab:'giftdelivery', icon:'i-gift',         label:'Gift Delivery', keywords:'gift gifts delivery flowers orders whatsapp address checkout' },
+    { tab:'adsubmissions', icon:'i-megaphone',  label:'ADS Submissions', keywords:'ads advert advertisement submissions categories celebrity dating apartment job business product approve reject publish' },
     { tab:'support',    icon:'i-message-circle',  label:'Support tickets' },
     { tab:'fraud',      icon:'i-shield',         label:'Fraud & security', owner:true },
     { tab:'staffadmin', icon:'i-headphones',     label:'Sub-admins',       owner:true },
@@ -3176,7 +3183,7 @@ function switchTab(name,el) {
   if(name==='campaigns')    cmpLoad();
   if(name==='logs')         { loadLogs(); loadCategories(); loadCategoriesIntoSelects(); loadRestockDemand(); }
   if(name==='tools')        loadTools();
-  if(name==='numnotice'&&window.nnLoad)nnLoad(); if(name==='pagenotices'&&window.pnLoad)pnLoad(); if(name==='otp2'&&window.scLoad)scLoad(); if(name==='websitesadm'){if(window.wsLoad)wsLoad();if(window.wrLoad)wrLoad();} if(name==='priceadj'&&window.kshPaLoad)kshPaLoad(); if(name==='vtuadm'&&window.vtuAdmLoad)vtuAdmLoad(); if(name==='giftdelivery'&&window.gdAdmLoad)gdAdmLoad(); if(name==='boost2adm'&&window.slmB2Load)slmB2Load(); if(name==='tutorialsadm'&&window.slmTutLoad)slmTutLoad(); if(name==='tutlib'&&window.tlLoad)tlLoad();
+  if(name==='numnotice'&&window.nnLoad)nnLoad(); if(name==='pagenotices'&&window.pnLoad)pnLoad(); if(name==='otp2'&&window.scLoad)scLoad(); if(name==='websitesadm'){if(window.wsLoad)wsLoad();if(window.wrLoad)wrLoad();} if(name==='priceadj'&&window.kshPaLoad)kshPaLoad(); if(name==='vtuadm'&&window.vtuAdmLoad)vtuAdmLoad(); if(name==='giftdelivery'&&window.gdAdmLoad)gdAdmLoad(); if(name==='adsubmissions'&&window.adsAdmLoad)adsAdmLoad(); if(name==='boost2adm'&&window.slmB2Load)slmB2Load(); if(name==='tutorialsadm'&&window.slmTutLoad)slmTutLoad(); if(name==='tutlib'&&window.tlLoad)tlLoad();
   if(name==='logs2') { m2LoadConfig(); m2LoadProducts(false); m2LoadBalance(); m2LoadOrders(); }
   if(name==='logs3')        { m3LoadConfig(); m3LoadProducts(false); m3LoadBalance(); m3LoadOrders(); }
   if(name==='logs4')        { m4LoadConfig(); m4LoadProducts(false); m4LoadBalance(); m4LoadOrders(); }
@@ -7870,6 +7877,7 @@ function ssExportCsv(){
 <script src="/js/admin-stevo.js?v=3"></script>
 <script src="/js/admin-vtu.js?v=1"></script>
 <script src="/js/admin-gifts.js?v=3"></script>
+<script src="/js/admin-adsub.js?v=2"></script>
 <script src="/js/admin-pagenotices.js?v=1"></script>
 <script src="/js/admin-extra-pay.js?v=1"></script>
 <script src="/admin-updates.js?v=1"></script>

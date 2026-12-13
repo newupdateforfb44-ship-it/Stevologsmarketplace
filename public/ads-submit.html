@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en"><head>
+<script>document.documentElement.setAttribute("data-theme","dark")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ADS | Stevelogsmarketplace</title>
+<meta name="description" content="Submit your advertisement in a few simple steps. Pay from your wallet and our team publishes it for you.">
+<script src="/js/auth-keeper.js?v=1"></script>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/brand.css">
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{if(!localStorage.getItem('ksl_token')&&!localStorage.getItem('token'))location.replace('/login')}catch(e){}})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/style.css?v=20260910a"/>
+<link rel="stylesheet" href="/theme.css?v=20260910a"/>
+<link rel="stylesheet" href="/css/layout-polish.css?v=20260910a"/>
+<link rel="stylesheet" href="/css/pro-polish.css?v=20260910a"/>
+<link rel="stylesheet" href="/css/announce.css"/>
+<link rel="stylesheet" href="/css/redesign.css?v=20260910a"/>
+<link rel="stylesheet" href="/brand.css"/>
+<link rel="stylesheet" href="/css/mobile-fix.css">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/stevo-brand.css?v=20261022">
+<link rel="stylesheet" href="/css/stevo-mobile-polish.css?v=1">
+<link rel="stylesheet" href="/css/stevo-glass-ui.css?v=1">
+<link rel="stylesheet" href="/css/page-transitions.css?v=1">
+<link rel="stylesheet" href="/css/responsive-device-fit.css?v=1">
+<link rel="stylesheet" href="/css/slm-header-clean.css?v=20261022b">
+<link rel="stylesheet" href="/css/slm-ui-fixes.css?v=20261022c">
+<link rel="stylesheet" href="/css/stevo-theme.css?v=1"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+<link rel="stylesheet" href="/css/stevo-palette.css?v=1">
+<script src="/js/auth-keeper.js?v=1"></script>
+<script src="/js/slm-menu-guard.js?v=20261022b" defer></script>
+<style>
+:root{--g-bg:#0a0b11;--g-card:#14171f;--g-card2:#1a1e29;--g-line:rgba(255,255,255,.08);--g-t1:#fff8e1;--g-t2:#bdb7a2;--g-gold:var(--gold,#f5b81c);--g-ok:#34d399;--g-err:#ff8aa0;--g-r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--g-bg);color:var(--g-t1);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--g-gold);outline-offset:2px}
+.ad-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(10,11,17,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--g-line)}
+.ad-top h1{flex:1;margin:0;font:800 18px 'Sora',sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-card);color:var(--g-t1);display:grid;place-items:center;text-decoration:none;flex:none}
+.ad-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ad-wallet{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-card);font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.ad-wallet small{color:var(--g-t2);font-weight:600}
+@media(max-width:420px){.ad-wallet small{display:none}}
+.ad-wrap{max-width:720px;margin:0 auto;padding:16px}
+.ad-hero{position:relative;overflow:hidden;border-radius:24px;padding:24px 22px;margin-bottom:16px;background:radial-gradient(120% 140% at 100% 0%,rgba(245,184,28,.22),transparent 55%),linear-gradient(135deg,#1c1830,#12141d);border:1px solid var(--g-line)}
+.ad-hero h2{margin:0 0 6px;font:800 clamp(22px,6vw,30px)/1.15 'Sora',sans-serif;letter-spacing:-.02em}
+.ad-hero p{margin:0;color:var(--g-t2);font-size:14.5px;line-height:1.55}
+.ad-notice{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:rgba(245,184,28,.1);border:1px solid rgba(245,184,28,.3);font-size:14px;color:#ffe08a}
+.ad-prog{margin:0 0 14px}
+.ad-prog .bar{height:6px;border-radius:99px;background:var(--g-card2);overflow:hidden}
+.ad-prog .bar i{display:block;height:100%;width:0;background:var(--g-gold);border-radius:99px;transition:width .3s}
+.ad-prog .lbl{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:700;color:var(--g-t2)}
+.ad-prog .lbl b{color:var(--g-t1)}
+.ad-view{display:none}.ad-view.on{display:block;animation:fi .25s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ad-panel{background:var(--g-card);border:1px solid var(--g-line);border-radius:var(--g-r);padding:18px;margin-bottom:14px}
+.ad-panel h3{margin:0 0 4px;font:800 18px 'Sora',sans-serif;letter-spacing:-.01em}
+.ad-panel .sub{margin:0 0 14px;color:var(--g-t2);font-size:14px;line-height:1.5}
+.ad-cats{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.ad-cats{grid-template-columns:1fr 1fr}}
+.ad-cat{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--g-line);background:var(--g-card2);color:var(--g-t1);transition:.15s}
+.ad-cat .em{flex:none;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:24px}
+.ad-cat .tx{flex:1;min-width:0}.ad-cat b{display:block;font-size:15px}.ad-cat small{display:block;color:var(--g-t2);font-size:12.5px;line-height:1.4;margin-top:2px}
+.ad-cat .pr{flex:none;font:800 14px 'Sora',sans-serif;color:var(--g-gold)}
+.ad-cat.on{border-color:var(--g-gold);background:rgba(245,184,28,.1)}
+.ad-dur{margin-top:16px;padding-top:16px;border-top:1px solid var(--g-line)}.ad-dur h4{margin:0 0 4px;font:800 16px 'Sora',sans-serif}.ad-dur .sub{margin-bottom:12px}
+.ad-stepper{display:flex;align-items:center;gap:10px;margin-top:12px}.ad-stepper button{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-card2);color:var(--g-t1);font:800 22px 'Sora',sans-serif}
+.ad-stepper input{flex:1;min-width:0;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-card2);color:var(--g-t1);font:800 20px 'Sora',sans-serif;outline:none}.ad-stepper input:focus{border-color:var(--g-gold)}
+.ad-total{margin-top:14px;padding:13px 14px;border-radius:12px;background:rgba(245,184,28,.1);border:1px solid rgba(245,184,28,.3);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.ad-total b{font:800 20px 'Sora',sans-serif;color:var(--g-gold)}
+.ad-posted{margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);color:#c6f7e2;font-size:13.5px;line-height:1.55}
+.ad-f{margin-bottom:14px}.ad-f label{display:block;margin-bottom:6px;font-size:13.5px;font-weight:700}
+.ad-f label span{opacity:.6;font-weight:600}
+.ad-f input,.ad-f textarea,.ad-f select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--g-line);background:var(--g-card2);color:var(--g-t1);font:500 16px 'Plus Jakarta Sans',sans-serif;outline:none}
+.ad-f textarea{min-height:130px;resize:vertical;line-height:1.5}
+.ad-f input:focus,.ad-f textarea:focus,.ad-f select:focus{border-color:var(--g-gold)}
+.ad-f .err{display:none;margin-top:6px;color:var(--g-err);font-size:13px;font-weight:600}
+.ad-f.bad input,.ad-f.bad textarea,.ad-f.bad select,.ad-f.bad .ad-drop{border-color:var(--g-err)}
+.ad-f.bad .err{display:block}
+.ad-f .cnt{margin-top:4px;text-align:right;font-size:12px;color:var(--g-t2)}
+.ad-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;padding:18px;border:2px dashed rgba(255,255,255,.18);border-radius:16px;background:var(--g-card2);text-align:center;cursor:pointer;overflow:hidden}
+.ad-drop:hover{border-color:var(--g-gold)}
+.ad-drop .big{font-size:34px}.ad-drop b{font-size:15px}.ad-drop small{color:var(--g-t2);font-size:12.5px}
+.ad-drop img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c0d12}
+.ad-drop.has img{display:block}.ad-drop.has .ph{opacity:0}
+.ad-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.ad-rm{margin-top:8px;background:none;border:0;color:var(--g-err);font-weight:700;font-size:13px;padding:6px 0;display:none}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ad-chip{padding:10px 16px;border-radius:99px;border:1.5px solid var(--g-line);background:var(--g-card2);color:var(--g-t1);font-weight:700;font-size:14px}
+.ad-chip.on{background:var(--g-gold);border-color:var(--g-gold);color:#111}
+.ad-prev{border-radius:18px;overflow:hidden;border:1px solid var(--g-line);background:var(--g-card2)}
+.ad-prev img{display:block;width:100%;max-height:420px;object-fit:contain;background:#0c0d12}
+.ad-prev .bd{padding:16px}
+.ad-prev .tag{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(245,184,28,.16);color:var(--g-gold);font-size:12px;font-weight:800;margin-bottom:8px}
+.ad-prev h4{margin:0 0 8px;font:800 20px 'Sora',sans-serif;line-height:1.25;word-break:break-word}
+.ad-prev p{margin:0 0 12px;color:#e8e3cf;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.ad-prev .ct{display:flex;flex-wrap:wrap;gap:8px}
+.ad-prev .ct span{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--g-line);font-size:13.5px;font-weight:700;word-break:break-word}
+.ad-sum{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--g-line);font-size:15px}
+.ad-sum:last-child{border-bottom:0}.ad-sum span{color:var(--g-t2)}.ad-sum b{text-align:right}
+.ad-sum.tot b{font:800 20px 'Sora',sans-serif;color:var(--g-gold)}
+.ad-low{margin-top:12px;padding:13px 14px;border-radius:12px;background:rgba(255,138,160,.1);border:1px solid rgba(255,138,160,.4);color:#ffc7d2;font-size:14px;line-height:1.5}
+.ad-low a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:12px;background:var(--g-gold);color:#111;font-weight:800;text-decoration:none}
+.ad-ok{padding:14px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);color:#c6f7e2;font-size:14px;line-height:1.5}
+.ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(10,11,17,.94);backdrop-filter:blur(12px);border-top:1px solid var(--g-line)}
+.ad-bar .in{display:flex;gap:10px;width:100%;max-width:720px;margin:0 auto}
+.ad-btn{flex:1;padding:15px;border-radius:14px;border:0;background:var(--g-gold);color:#111;font:800 16px 'Plus Jakarta Sans',sans-serif;transition:.15s}
+.ad-btn.ghost{flex:none;padding:15px 20px;background:var(--g-card2);color:var(--g-t1);border:1px solid var(--g-line)}
+.ad-btn:disabled{opacity:.5}
+.ad-mine{border:1px solid var(--g-line);border-radius:16px;background:var(--g-card);overflow:hidden;margin-bottom:12px}
+.ad-mine .row{display:flex;gap:12px;padding:12px}
+.ad-mine img{flex:none;width:76px;height:76px;border-radius:12px;object-fit:cover;background:#0c0d12}
+.ad-mine .tx{flex:1;min-width:0}.ad-mine b{display:block;font-size:15px;word-break:break-word}
+.ad-mine small{display:block;color:var(--g-t2);font-size:12.5px;margin-top:3px}
+.ad-st{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(255,255,255,.08)}
+.ad-st.pending{background:rgba(245,184,28,.18);color:#ffd36b}.ad-st.approved{background:rgba(96,165,250,.18);color:#9cc8ff}
+.ad-st.published{background:rgba(52,211,153,.18);color:#6ee7b7}.ad-st.rejected{background:rgba(255,138,160,.18);color:#ffa8b8}
+.ad-mine .nt{padding:0 12px 12px;color:var(--g-t2);font-size:13px}
+.ad-empty{padding:40px 16px;text-align:center;color:var(--g-t2)}
+.ad-toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);max-width:92vw;padding:12px 18px;border-radius:12px;background:#2a1520;border:1px solid var(--g-err);color:#ffd0da;font-size:14px;font-weight:600;z-index:90;display:none}
+.ad-skel{height:70px;border-radius:14px;background:linear-gradient(90deg,var(--g-card),var(--g-card2),var(--g-card));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}
+@keyframes sk{to{background-position:-200% 0}}
+.ad-top{position:static;max-width:720px;margin:0 auto;background:none;border:0}
+.ad-bar{position:static;max-width:720px;margin:0 auto;background:none;border:0}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+</style>
+</head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-logo" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.09c-.24.68-1.4 1.3-1.93 1.35-.5.06-1.13.08-1.83-.11-.42-.12-.96-.3-1.66-.6-2.92-1.26-4.82-4.2-4.97-4.4-.15-.19-1.19-1.58-1.19-3.01 0-1.44.75-2.14 1.02-2.44.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.27.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.27.37-.22.62-.13.25.09 1.6.75 1.87.89.27.13.45.2.51.31.06.11.06.66-.18 1.34z"/>
+  </symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></g></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></g></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></g></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.1 1.4-6.3-4.8-4.3 6.4-.6z"/></g></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16l1-9-5 4-4-7-4 7-5-4z"/></g></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 01-11.9 7.8L4 21l1.2-5A8.5 8.5 0 1121 12z"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6M8 12L5.5 14.5a3.5 3.5 0 004.9 4.9L13 17"/><path d="M16 12l2.5-2.5a3.5 3.5 0 00-4.9-4.9L11 7"/></g></symbol>
+  <symbol id="i-smartphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+  <symbol id="i-credit-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></g></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></g></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/></g></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12"/><path d="M3 9h18M12 9v12M12 9c-2-4-6-4-6-1s3 1 6 1M12 9c2-4 6-4 6-1s-3 1-6 1"/></g></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 015.7 5l-5 5-2.4-2.4-5 5a2 2 0 01-2.8-2.8l5-5L7.8 8.7a4 4 0 015-5.7L10 6l1 1z"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 8a3 3 0 010 6M21 20a6 6 0 00-6-6.5"/></g></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H19v14a3 3 0 01-3 3H8a3 3 0 003-3V6a3 3 0 00-3-3z"/><path d="M8 3a3 3 0 00-3 3v11a3 3 0 003 3"/></g></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.6 12.6a2 2 0 002 1.4h8.6a2 2 0 002-1.6L22 8H6"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0v5l2 3H4l2-3z"/><path d="M10 20a2 2 0 004 0"/></g></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 01-6 6 6 6 0 01-6-6z"/><path d="M12 17v5"/></g></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.6 7.6 0 000-2l2-1.5-2-3.5-2.4 1a7.6 7.6 0 00-1.7-1l-.3-2.5h-4l-.3 2.5a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.5 2 1.5a7.6 7.6 0 000 2l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 001.7 1l.3 2.5h4l.3-2.5a7.6 7.6 0 001.7-1l2.4 1 2-3.5z"/></g></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></g></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></g></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1z"/><path d="M12 6v14"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M6 5H4v2a3 3 0 003 3M18 5h2v2a3 3 0 01-3 3"/><path d="M10 15h4v3h-4zM8 21h8"/></g></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M7 21v-7h10v7"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.6 4.8L18 8l-4.4 1.6L12 14l-1.6-4.4L6 8l4.4-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h13a1 1 0 011 1v3"/><path d="M3 7v11a2 2 0 002 2h14a1 1 0 001-1v-6a1 1 0 00-1-1h-4a2 2 0 000 4h5"/></g></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L4 21"/></g></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/></g></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 1 5 5 5 9 0 3-1 5-2 6l-3 3-3-3c-1-1-2-3-2-6 0-4 2-8 5-9z"/><circle cx="12" cy="9" r="2"/><path d="M9 17l-3 4M15 17l3 4"/></g></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0118 0v2"/><rect x="2" y="14" width="5" height="7" rx="1.5"/><rect x="17" y="14" width="5" height="7" rx="1.5"/><path d="M20 21a4 4 0 01-4 3h-2"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M10 10v9M14 10v9M19 10v9"/><path d="M3 21h18"/></g></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 6l4 4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></g></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9 3l3 6 3-6"/><path d="M10.5 13.5l1.5 3 1.5-3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></g></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 2v4M9 3.5l1.5 1.5M15 3.5l-1.5 1.5"/><circle cx="9" cy="14" r="1.3"/><circle cx="15" cy="14" r="1.3"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5 15a8 8 0 0014-4M19 9A8 8 0 005 13"/></g></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></g></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M17 9a4 4 0 010 6"/></g></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/></g></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a1 1 0 011-1h5l2 2h8a1 1 0 011 1l-2 8H5z"/></g></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-5-5"/></g></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l6-6a3 3 0 014 4l-8 8a5 5 0 01-7-7l7-7"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l3 3v10l-3 3H7l-3-3V7z"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2 1a12 12 0 006 6l1-2 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></g></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11l2-5h12l2 5v5"/><rect x="2" y="16" width="20" height="3" rx="1"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></g></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v6"/></g></symbol>
+  <symbol id="i-bar-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></g></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></g></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h13l-3 4 3 4H5"/></g></symbol>
+  <symbol id="i-at-sign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-4 7.5"/></g></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+  <symbol id="i-ghost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11a7 7 0 0114 0v9l-2.5-2-2 2-2.5-2-2 2-2.5-2z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/></g></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 01-1-8.9A5.5 5.5 0 0116.5 7 4.5 4.5 0 0117 16H7z"/></g></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></g></symbol>
+</svg>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/dashboard" style="text-decoration:none">
+ <div class="brand-icon"><svg class="icon i-crown" aria-hidden="true"><use href="#i-crown"/></svg></div>
+      <div class="brand-words">
+        <span class="brand-ksl">Stevelogsmarketplace</span>
+</div>
+    </a>
+    <div class="nav-center" id="navCenter">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/marketplace">Marketplace</a>
+      <a class="nav-link" href="/tools">Tools & FMT</a>
+ <a class="nav-link" href="/games"><svg class="icon i-gamepad" aria-hidden="true"><use href="#i-gamepad"/></svg> Games</a>
+ <a class="nav-link" href="/buy-number"><svg class="icon i-smartphone" aria-hidden="true"><use href="#i-smartphone"/></svg> Numbers</a>
+ <a class="nav-link" href="/giveaways"><svg class="icon i-gift" aria-hidden="true"><use href="#i-gift"/></svg> Giveaways</a>
+ <a class="nav-link" href="/groups"><svg class="icon i-users" aria-hidden="true"><use href="#i-users"/></svg> Groups</a>
+ <a class="nav-link" href="/messages"><svg class="icon i-mail" aria-hidden="true"><use href="#i-mail"/></svg> DMs</a>
+      <a class="nav-link" href="/support">Support</a>
+    </div>
+    <div class="nav-right">
+      <div id="navGuest" class="nav-guest" style="display:none">
+        <a class="btn-nav-login" href="/login">Login</a>
+        <a class="btn-nav-reg" href="/register">Get Started</a>
+      </div>
+      <div id="navUser" class="nav-user-area" style="display:none">
+        <a class="nav-balance-btn" href="/deposit">
+ <span class="bal-icon"><svg class="icon i-credit-card" aria-hidden="true"><use href="#i-credit-card"/></svg></span>
+          <span><span id="navBalance">₦0.00</span></span>
+        </a>
+      </div>
+      <div class="theme-toggle-wrap">
+        <button class="theme-btn" id="themeBtn" onclick="toggleThemeSimple()" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="themeBtnIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <a href="#" data-link="contact" target="_blank" class="nav-wa-btn" title="Chat with us on WhatsApp" aria-label="WhatsApp">
+        <svg class="wa-icon"><use href="#wa-logo"/></svg>
+      </a>
+      <div class="notif-wrap">
+        <a class="notif-btn" id="notifBtn" href="/notifications" title="Notifications" aria-label="Notifications">
+ <svg class="icon i-bell" aria-hidden="true"><use href="#i-bell"/></svg><span id="notifBadge" class="notif-badge" style="display:none">0</span>
+        </a>
+      </div>
+      <div class="nav-avatar-wrap" id="navAvatarWrap" style="display:none">
+        <button class="nav-avatar" id="navAvatarBtn" onclick="toggleUserMenu()">
+          <img id="navAvatarImg" src="" style="display:none" alt="Profile" onerror="this.style.display='none';document.getElementById('navInitial').style.display='block'"/>
+          <span id="navInitial">U</span>
+        </button>
+        <div class="nav-dropdown" id="navDropdown">
+          <div class="dropdown-header">
+            <img id="dropAvatarImg" src="" style="display:none" class="dropdown-avatar" alt="Profile" onerror="this.style.display='none'"/>
+            <div class="dh-name" id="dropName">User</div>
+            <div class="dh-email" id="dropEmail">email</div>
+          </div>
+          <div class="dropdown-divider"></div>
+ <a class="dd-item" href="/deposit"><span><svg class="icon i-credit-card" aria-hidden="true"><use href="#i-credit-card"/></svg></span> Deposit Funds</a>
+ <a class="dd-item" href="/referrals"><span><svg class="icon i-link" aria-hidden="true"><use href="#i-link"/></svg></span> Referrals</a>
+ <a class="dd-item" href="/purchases"><span><svg class="icon i-package" aria-hidden="true"><use href="#i-package"/></svg></span> My Purchases</a>
+ <a class="dd-item" href="/transactions"><span><svg class="icon i-clipboard" aria-hidden="true"><use href="#i-clipboard"/></svg></span> Transactions</a>
+ <a class="dd-item" href="/settings"><span><svg class="icon i-settings" aria-hidden="true"><use href="#i-settings"/></svg></span> Settings</a>
+ <a class="dd-item" href="/terms"><span><svg class="icon i-scroll" aria-hidden="true"><use href="#i-scroll"/></svg></span> Terms &amp; Conditions</a>
+          <div class="dropdown-divider"></div>
+ <a class="dd-item dd-logout" href="#" onclick="logout()"><span><svg class="icon i-logout" aria-hidden="true"><use href="#i-logout"/></svg></span> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<header class="ad-top">
+  <a class="ad-ic" href="/dashboard" id="btnBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <h1 id="topTitle">ADS</h1>
+  <a class="ad-wallet" href="/deposit" aria-label="Wallet balance"><small>Wallet</small><span id="walletAmt">—</span></a>
+  <button class="ad-ic" id="btnMine" type="button" aria-label="My ADS"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></button>
+</header>
+
+<main class="ad-wrap">
+  <section class="ad-view on" id="vForm">
+    <div class="ad-hero" id="hero">
+      <h2>Advertise with us</h2>
+      <p>Choose a platform, add your picture and details, then pay from your wallet. Our team reviews and publishes your advertisement.</p>
+    </div>
+    <div id="notice"></div>
+    <div class="ad-prog"><div class="bar"><i id="progBar"></i></div><div class="lbl"><b id="progTxt">Step 1 of 6</b><span id="progName">Platform</span></div></div>
+
+    <div class="ad-step" data-s="1">
+      <div class="ad-panel"><h3>Where should we post it?</h3><p class="sub">Each platform has its own price per day.</p>
+        <div class="ad-cats" id="cats"><div class="ad-skel"></div><div class="ad-skel"></div></div>
+        <div class="ad-f bad" style="margin:10px 0 0"><div class="err" id="errCat">Please select a platform to continue.</div></div>
+        <div class="ad-dur" id="durBox" hidden>
+          <h4>How many days should it run?</h4><p class="sub" id="durSub"></p>
+          <div class="ad-chips" id="durChips"></div>
+          <div class="ad-stepper"><button type="button" id="dMinus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" value="1" aria-label="Number of days"><button type="button" id="dPlus" aria-label="One day more">+</button></div>
+          <div class="ad-total"><span id="totTxt"></span><b id="totAmt"></b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-step" data-s="2" hidden>
+      <div class="ad-panel"><h3>Name &amp; picture</h3><p class="sub">Who or what is this advertisement about, and the picture people will see.</p>
+        <div class="ad-f" data-f="title"><label for="title">Person’s name or advertisement title</label><input id="title" maxlength="120" autocomplete="off" placeholder="e.g. Amaka Johnson, or 2-bedroom flat in Lekki"><div class="err">Please enter a name or title (at least 2 characters).</div></div>
+        <div class="ad-f" data-f="image"><label>Advertisement picture</label>
+          <div class="ad-drop" id="drop"><div class="ph"><div class="big">📷</div><b>Tap to upload a picture</b><br><small>JPG, PNG, WEBP or GIF · max 5 MB</small></div><img id="dropImg" alt="Selected picture"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Upload advertisement picture"></div>
+          <button type="button" class="ad-rm" id="rmImg">Remove picture</button>
+          <div class="err" id="errImg">Please upload a picture.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-step" data-s="3" hidden>
+      <div class="ad-panel"><h3>Describe your advertisement</h3><p class="sub">Give people the details they need.</p>
+        <div class="ad-f" data-f="description"><label for="description">Description</label><textarea id="description" maxlength="1500" placeholder="Describe what you are advertising: details, features, requirements, availability…"></textarea><div class="cnt"><span id="descCnt">0</span>/1500</div><div class="err">Please write at least 10 characters.</div></div>
+        <div id="pfields"></div>
+        <div class="ad-f"><label for="extra">Price, age or other details <span>(optional)</span></label><input id="extra" maxlength="300" placeholder="e.g. ₦150,000 / year, or Age 25"></div>
+      </div>
+    </div>
+
+    <div class="ad-step" data-s="4" hidden>
+      <div class="ad-panel"><h3>How should people contact you?</h3><p class="sub">Choose a contact app and enter your details.</p>
+        <div class="ad-f" data-f="method"><label>Contact method</label><div class="ad-chips" id="methods"></div><div class="err">Please select a contact method.</div></div>
+        <div class="ad-f" data-f="contact"><label for="contact" id="contactLbl">Contact number or details</label><input id="contact" maxlength="120" autocomplete="off" placeholder="Select a method first"><div class="err" id="errContact">Please enter your contact details.</div></div>
+      </div>
+    </div>
+
+    <div class="ad-step" data-s="5" hidden>
+      <div class="ad-panel"><h3>Preview your advertisement</h3><p class="sub">This is what our team will receive. Go back if anything needs fixing.</p>
+        <div class="ad-prev" id="preview"></div>
+      </div>
+    </div>
+
+    <div class="ad-step" data-s="6" hidden>
+      <div class="ad-panel"><h3>Payment</h3><p class="sub">The fee is taken from your wallet once, when you submit.</p>
+        <div id="paySum"></div>
+        <div id="payLow" class="ad-low" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-view" id="vDone">
+    <div class="ad-panel" style="text-align:center;padding:30px 18px">
+      <div style="font-size:54px">✅</div>
+      <h3 style="font-size:22px;margin:8px 0">We’ve received your ADS 🎉</h3>
+      <p class="sub" id="doneTxt" style="margin-bottom:16px"></p>
+      <div class="ad-ok" id="doneBal"></div>
+    </div>
+  </section>
+
+  <section class="ad-view" id="vMine">
+    <div class="ad-panel"><h3>My ADS</h3><p class="sub">Every advertisement you have submitted and where it stands.</p><div id="mineList"></div></div>
+  </section>
+
+  <section class="ad-view" id="vOff">
+    <div class="ad-empty"><div style="font-size:44px">📣</div><b style="display:block;font-size:18px;color:var(--g-t1);margin:8px 0">ADS is not available right now</b>Please check back later.</div>
+  </section>
+</main>
+
+<div class="ad-bar" id="bar"><div class="in">
+  <button class="ad-btn ghost" id="btnPrev" type="button" style="display:none">Back</button>
+  <button class="ad-btn" id="btnNext" type="button">Continue</button>
+</div></div>
+<div class="ad-toast" id="toast" role="alert"></div>
+
+<nav class="bottom-tabbar" id="bottomTabbar">
+  <button class="bt-item" id="btHome" onclick="window.location.href='/dashboard'">
+ <span class="bt-icon"><svg class="icon i-home" aria-hidden="true"><use href="#i-home"/></svg></span><span class="bt-label">Home</span>
+  </button>
+  <button class="bt-item" id="btMarket" onclick="window.location.href='/marketplace'">
+ <span class="bt-icon"><svg class="icon i-cart" aria-hidden="true"><use href="#i-cart"/></svg></span><span class="bt-label">Marketplace</span>
+  </button>
+  <button class="bt-item" id="btWallet" onclick="window.location.href='/deposit'">
+ <span class="bt-icon"><svg class="icon i-wallet" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="bt-label">Wallet</span>
+  </button>
+  <button class="bt-item" id="btChat" onclick="window.location.href='/support'">
+ <span class="bt-icon"><svg class="icon i-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg></span><span class="bt-label">Support</span>
+  </button>
+  <button class="bt-item" id="btProfile" onclick="window.location.href='/settings'">
+ <span class="bt-icon"><svg class="icon i-user" aria-hidden="true"><use href="#i-user"/></svg></span><span class="bt-label">Profile</span>
+  </button>
+</nav>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var money=function(n){return '₦'+Math.round(Number(n)||0).toLocaleString('en-NG')};
+var token=function(){try{return localStorage.getItem('ksl_token')||localStorage.getItem('token')||''}catch(e){return ''}};
+var NAMES=['Platform','Name & picture','Description','Contact','Preview','Payment'];
+var S={step:1,days:1,maxDays:30,cats:[],methods:[],cat:null,method:null,file:null,previewUrl:'',balance:0,busy:false,clientRef:'',view:'form'};
+try{S.clientRef=sessionStorage.getItem('ad_ref')||''}catch(e){}
+if(!S.clientRef){S.clientRef=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));try{sessionStorage.setItem('ad_ref',S.clientRef)}catch(e){}}
+
+function api(path,opts){
+  opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+token()},opts.headers||{});
+  return fetch(path,opts).then(function(r){
+    var nt=r.headers.get('X-Refresh-Token');if(nt){try{localStorage.setItem('ksl_token',nt)}catch(e){}}
+    return r.json().catch(function(){return {}}).then(function(d){
+      if(r.status===401||d.sessionEnded){location.replace('/login');throw new Error(d.error||'Please log in again.')}
+      if(!r.ok){var er=new Error(d.error||'Something went wrong. Please try again.');er.data=d;throw er}
+      return d;
+    });
+  });
+}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},4500)}
+function setBalance(n){S.balance=Math.round(Number(n)||0);$('walletAmt').textContent=money(S.balance)}
+function show(v){S.view=v;['Form','Done','Mine','Off'].forEach(function(x){$('v'+x).classList.toggle('on','v'+x==='v'+v.charAt(0).toUpperCase()+v.slice(1))});
+  $('topTitle').textContent=v==='mine'?'My ADS':'ADS';
+  $('bar').style.display=v==='form'?'':'none';
+  $('btnBack').setAttribute('href',v==='form'?'/dashboard':'#');window.scrollTo({top:0})}
+$('btnBack').addEventListener('click',function(e){if(S.view!=='form'){e.preventDefault();show('form')}});
+
+/* ---------- steps ---------- */
+function showStep(n){
+  S.step=n;
+  document.querySelectorAll('.ad-step').forEach(function(el){el.hidden=String(el.getAttribute('data-s'))!==String(n)});
+  $('progBar').style.width=(n/6*100)+'%';$('progTxt').textContent='Step '+n+' of 6';$('progName').textContent=NAMES[n-1];
+  $('btnPrev').style.display=n>1?'':'none';
+  $('btnNext').textContent=n===5?'Continue to payment':n===6?'':'Continue';
+  if(n===5)renderPreview();
+  if(n===6)renderPay();
+  updateNext();window.scrollTo({top:0})
+}
+function updateNext(){
+  var b=$('btnNext');
+  if(S.step===6){b.style.display='';b.textContent=S.busy?'Submitting…':'Pay '+money(total())+' & submit';b.disabled=S.busy||!S.cat||S.balance<total();}
+  else{b.disabled=false}
+}
+function bad(name,on){var f=document.querySelector('[data-f="'+name+'"]');if(f)f.classList.toggle('bad',!!on);return !on}
+function validate(n){
+  if(n===1){var ok=!!S.cat;$('errCat').style.display=ok?'none':'block';return ok&&S.days>=1&&S.days<=S.maxDays}
+  if(n===2){var t=$('title').value.trim().length>=2;var im=!!S.file;bad('title',!t);bad('image',!im);return t&&im}
+  if(n===3){var d=$('description').value.trim().length>=10;bad('description',!d);answers().forEach(function(a){if(!bad('f_'+a.key,a.required&&a.value.length<2))d=false});return d}
+  if(n===4){var m=!!S.method;bad('method',!m);var msg=contactError();bad('contact',!!msg);$('errContact').textContent=msg||'';return m&&!msg}
+  return true;
+}
+function contactError(){
+  if(!S.method)return '';
+  var v=$('contact').value.trim(),k=S.method.kind;
+  if(v.length<3)return 'Please enter your contact details.';
+  var dg=v.replace(/\D/g,'').length;
+  if(k==='phone'&&(dg<7||dg>16))return 'Enter a valid '+S.method.name+' number (with country code if outside Nigeria).';
+  if(k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Please enter a valid email address.';
+  return '';
+}
+$('btnPrev').addEventListener('click',function(){if(S.step>1)showStep(S.step-1)});
+$('btnNext').addEventListener('click',function(){
+  if(S.step===6)return submit();
+  if(!validate(S.step))return;
+  showStep(S.step+1);
+});
+
+/* ---------- categories & methods ---------- */
+function renderCats(){
+  $('cats').innerHTML=S.cats.map(function(c){return '<button type="button" class="ad-cat'+(S.cat&&S.cat.id===c.id?' on':'')+'" data-id="'+esc(c.id)+'"><div class="em">'+esc(c.icon)+'</div><div class="tx"><b>'+esc(c.name)+'</b><small>'+esc(c.description)+'</small></div><div class="pr">'+money(c.price)+'<small style="display:block;font:600 11px sans-serif;color:var(--g-t2);text-align:right">per day</small></div></button>'}).join('')||'<div class="ad-empty">No platforms are available yet.</div>';
+}
+$('cats').addEventListener('click',function(e){var b=e.target.closest('.ad-cat');if(!b)return;S.cat=S.cats.filter(function(c){return c.id===b.getAttribute('data-id')})[0]||null;$('errCat').style.display='none';renderCats();renderDur();renderFields()});
+function renderFields(){
+  $('pfields').innerHTML=((S.cat&&S.cat.fields)||[]).map(function(f){return '<div class="ad-f" data-f="f_'+f[0]+'"><label for="f_'+f[0]+'">'+esc(f[1])+(f[3]?'':' <span>(optional)</span>')+'</label><input id="f_'+f[0]+'" maxlength="200" placeholder="'+esc(f[2])+'"><div class="err">Please fill this in.</div></div>'}).join('');
+}
+function answers(){return ((S.cat&&S.cat.fields)||[]).map(function(f){return {key:f[0],label:f[1],required:f[3],value:$('f_'+f[0]).value.trim()}})}
+function setDays(n){n=Math.floor(Number(n));if(!(n>=1))n=1;if(n>S.maxDays)n=S.maxDays;S.days=n;$('days').value=n;renderDur()}
+function renderDur(){
+  var box=$('durBox');if(!S.cat){box.hidden=true;return}
+  box.hidden=false;
+  $('durSub').textContent=money(S.cat.price)+' per day. Choose how long your advertisement should run — the total is worked out for you.';
+  var opts=[1,2,3,5,7,14,30].filter(function(d){return d<=S.maxDays});
+  $('durChips').innerHTML=opts.map(function(d){return '<button type="button" class="ad-chip'+(S.days===d?' on':'')+'" data-d="'+d+'">'+d+' day'+(d>1?'s':'')+'</button>'}).join('');
+  if(document.activeElement!==$('days'))$('days').value=S.days;
+  $('totTxt').textContent=S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price);$('totAmt').textContent=money(S.cat.price*S.days);
+}
+$('durChips').addEventListener('click',function(e){var b=e.target.closest('.ad-chip');if(b)setDays(b.getAttribute('data-d'))});
+$('dMinus').addEventListener('click',function(){setDays(S.days-1)});$('dPlus').addEventListener('click',function(){setDays(S.days+1)});
+$('days').addEventListener('input',function(){var n=Math.floor(Number(this.value));if(n>=1){S.days=Math.min(n,S.maxDays);renderDur()}});
+$('days').addEventListener('blur',function(){setDays(this.value)});
+function total(){return S.cat?S.cat.price*S.days:0}
+function renderMethods(){
+  $('methods').innerHTML=S.methods.map(function(m,i){return '<button type="button" class="ad-chip'+(S.method&&S.method.name===m.name?' on':'')+'" data-i="'+i+'">'+esc(m.name)+'</button>'}).join('');
+}
+$('methods').addEventListener('click',function(e){
+  var b=e.target.closest('.ad-chip');if(!b)return;S.method=S.methods[+b.getAttribute('data-i')];bad('method',false);renderMethods();
+  var k=S.method.kind,inp=$('contact');
+  $('contactLbl').textContent=k==='phone'?S.method.name+' number':k==='email'?'Email address':k==='handle'?S.method.name+' username or number':S.method.name+' contact details';
+  inp.placeholder=k==='phone'?'e.g. 08012345678 or +2348012345678':k==='email'?'you@example.com':k==='handle'?'e.g. @username or phone number':'Enter your contact details';
+  inp.setAttribute('inputmode',k==='phone'?'tel':k==='email'?'email':'text');inp.focus();
+});
+
+/* ---------- image: size + real file signature ---------- */
+function sniff(buf){
+  var a=new Uint8Array(buf);if(a.length<12)return null;
+  if(a[0]===255&&a[1]===216&&a[2]===255)return 'jpg';
+  if(a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10)return 'png';
+  var s6=String.fromCharCode.apply(null,a.slice(0,6));if(s6==='GIF87a'||s6==='GIF89a')return 'gif';
+  if(String.fromCharCode.apply(null,a.slice(0,4))==='RIFF'&&String.fromCharCode.apply(null,a.slice(8,12))==='WEBP')return 'webp';
+  return null;
+}
+function setImgErr(m){$('errImg').textContent=m;bad('image',true)}
+$('file').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>5*1024*1024){this.value='';return setImgErr('That picture is too large. Maximum size is 5 MB.')}
+  var rd=new FileReader();
+  rd.onload=function(){
+    if(!sniff(rd.result)){$('file').value='';return setImgErr('That file is not a valid picture. Use a JPG, PNG, WEBP or GIF image.')}
+    if(S.previewUrl)URL.revokeObjectURL(S.previewUrl);
+    S.file=f;S.previewUrl=URL.createObjectURL(f);$('dropImg').src=S.previewUrl;$('drop').classList.add('has');$('rmImg').style.display='block';bad('image',false);
+  };
+  rd.onerror=function(){setImgErr('Could not read that file. Try another picture.')};
+  rd.readAsArrayBuffer(f.slice(0,16));
+});
+$('rmImg').addEventListener('click',function(){S.file=null;$('file').value='';if(S.previewUrl)URL.revokeObjectURL(S.previewUrl);S.previewUrl='';$('dropImg').removeAttribute('src');$('drop').classList.remove('has');this.style.display='none'});
+$('description').addEventListener('input',function(){$('descCnt').textContent=this.value.length;if(this.value.trim().length>=10)bad('description',false)});
+$('title').addEventListener('input',function(){if(this.value.trim().length>=2)bad('title',false)});
+$('contact').addEventListener('input',function(){if(!contactError())bad('contact',false)});
+
+/* ---------- preview & pay ---------- */
+function renderPreview(){
+  var m=S.method||{};
+  $('preview').innerHTML=(S.previewUrl?'<img src="'+esc(S.previewUrl)+'" alt="Your advertisement picture">':'')+
+    '<div class="bd"><span class="tag">'+esc(S.cat.icon+' '+S.cat.name)+'</span><h4>'+esc($('title').value.trim())+'</h4><p>'+esc($('description').value.trim())+'</p>'+
+    '<div class="ct"><span>🗓️ Runs for '+S.days+' day'+(S.days>1?'s':'')+'</span>'+answers().filter(function(a){return a.value}).map(function(a){return '<span>'+esc(a.label+': '+a.value)+'</span>'}).join('')+($('extra').value.trim()?'<span>ℹ️ '+esc($('extra').value.trim())+'</span>':'')+'<span>'+esc(m.name||'')+': '+esc($('contact').value.trim())+'</span></div></div>';
+}
+function renderPay(){
+  var p=total();
+  $('paySum').innerHTML='<div class="ad-sum"><span>Platform</span><b>'+esc(S.cat.name)+'</b></div><div class="ad-sum"><span>Duration</span><b>'+S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price)+'</b></div><div class="ad-sum"><span>Advertisement</span><b>'+esc($('title').value.trim())+'</b></div><div class="ad-sum"><span>Wallet balance</span><b>'+money(S.balance)+'</b></div><div class="ad-sum tot"><span>Advertisement fee</span><b>'+money(p)+'</b></div>';
+  var low=$('payLow');
+  if(S.balance<p){low.style.display='block';low.innerHTML='Your wallet balance is too low for this advertisement. You need <b>'+money(p-S.balance)+'</b> more. Please fund your wallet, then come back to submit.<br><a href="/deposit">Fund wallet</a>'}
+  else low.style.display='none';
+  updateNext();
+}
+function submit(){
+  if(S.busy)return;
+  for(var i=1;i<=4;i++){if(!validate(i)){showStep(i);return}}
+  S.busy=true;updateNext();
+  var fd=new FormData();
+  fd.append('clientRef',S.clientRef);fd.append('categoryId',S.cat.id);fd.append('days',String(S.days));fd.append('title',$('title').value.trim());
+  fd.append('description',$('description').value.trim());answers().forEach(function(a){fd.append('f_'+a.key,a.value)});fd.append('extra',$('extra').value.trim());
+  fd.append('contactMethod',S.method.name);fd.append('contactDetails',$('contact').value.trim());fd.append('image',S.file);
+  api('/api/adsub/submit',{method:'POST',body:fd}).then(function(d){
+    setBalance(d.balance);
+    try{sessionStorage.removeItem('ad_ref')}catch(e){}
+    $('doneTxt').innerHTML='Reference <b>'+esc(d.submission.ref)+'</b>. Thank you! We are getting it ready to post. Once it is up, you will see <b>ADS posted</b> under My ADS.';
+    $('doneBal').innerHTML=money(d.submission.amount)+' ('+d.submission.days+' day'+(d.submission.days>1?'s':'')+') was taken from your wallet. New balance: <b>'+money(d.balance)+'</b>';
+    show('done');
+    $('bar').style.display='none';
+    var again=document.createElement('button');again.className='ad-btn';again.style.cssText='margin-top:14px;width:100%';again.textContent='View my ADS';again.onclick=function(){loadMine()};
+    var old=$('doneTxt').parentNode.querySelector('.ad-btn');if(old)old.remove();$('doneBal').after(again);
+    resetForm();
+  }).catch(function(e){
+    S.busy=false;
+    if(e.data&&e.data.insufficient){setBalance(e.data.balance);renderPay();toast('Insufficient wallet balance. Please fund your wallet.')}
+    else{if(e.data&&e.data.refresh)loadConfig();toast(e.message)}
+    updateNext();
+  });
+}
+function resetForm(){
+  S.busy=false;S.cat=null;S.days=1;S.method=null;S.file=null;S.clientRef=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
+  try{sessionStorage.setItem('ad_ref',S.clientRef)}catch(e){}
+  ['title','description','extra','contact','file'].forEach(function(i){$(i).value=''});$('descCnt').textContent='0';
+  $('rmImg').click();renderCats();renderDur();renderFields();renderMethods();showStep(1);
+}
+
+/* ---------- my ads ---------- */
+function loadMine(){
+  show('mine');$('mineList').innerHTML='<div class="ad-skel"></div><div class="ad-skel"></div>';
+  api('/api/adsub/mine').then(function(d){
+    var rows=d.submissions||[];
+    $('mineList').innerHTML=rows.length?rows.map(function(s){
+      return '<div class="ad-mine"><div class="row">'+(s.imageUrl?'<img src="'+esc(s.imageUrl)+'" alt="" loading="lazy">':'')+'<div class="tx"><b>'+esc(s.title)+'</b><small>'+esc(s.categoryName)+' · '+esc(s.ref)+'</small><small>'+money(s.amount)+' · '+s.days+' day'+(s.days>1?'s':'')+' · '+new Date(s.createdAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})+'</small><span class="ad-st '+esc(s.status)+'">'+esc(s.statusLabel)+(s.status==='rejected'&&s.refunded?' · refunded':'')+'</span></div></div>'+(s.message?'<div class="nt"><div class="ad-posted">🎉 '+esc(s.message)+(s.endsAt?'<br>Running until <b>'+new Date(s.endsAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})+'</b>.':'')+'</div></div>':'')+(s.note?'<div class="nt">Note from admin: '+esc(s.note)+'</div>':'')+'</div>';
+    }).join(''):'<div class="ad-empty">You have not submitted any advertisement yet.</div>';
+  }).catch(function(e){$('mineList').innerHTML='<div class="ad-empty">'+esc(e.message)+'</div>'});
+}
+$('btnMine').addEventListener('click',loadMine);
+
+/* ---------- boot ---------- */
+function loadConfig(){
+  return api('/api/adsub/config').then(function(d){
+    setBalance(d.balance);
+    if(!d.enabled){show('off');return}
+    S.cats=d.categories||[];S.methods=d.methods||[];S.maxDays=d.maxDays||30;if(S.days>S.maxDays)S.days=S.maxDays;
+    if(S.cat)S.cat=S.cats.filter(function(c){return c.id===S.cat.id})[0]||null;
+    if(d.notice)$('notice').innerHTML='<div class="ad-notice">'+esc(d.notice)+'</div>';
+    renderCats();renderDur();renderFields();renderMethods();showStep(S.step);
+    api('/api/adsub/mine').then(function(m){
+      if((m.submissions||[]).some(function(s){return s.status==='published'&&new Date(s.endsAt)>new Date()}))$('notice').insertAdjacentHTML('beforeend','<div class="ad-posted" style="margin-bottom:14px">🎉 <b>ADS posted!</b> In a few minutes you will start seeing reactions and messages. Keep your contact line open.</div>');
+    }).catch(function(){});
+  }).catch(function(e){$('cats').innerHTML='<div class="ad-empty">'+esc(e.message)+'</div>'});
+}
+loadConfig();
+})();
+</script>
+<script src="/js/page-transitions.js?v=1" defer></script>
+<script src="/js/loader-failsafe.js?v=1" defer></script>
+<script src="/js/money.js?v=20260910a"></script>
+<script src="/script.js?v=20260910a"></script>
+<script src="/js/app-shell.js?v=3" defer></script>
+
+</body></html>
