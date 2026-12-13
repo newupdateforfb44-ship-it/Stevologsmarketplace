@@ -3,7 +3,7 @@
 <script>document.documentElement.setAttribute("data-theme","dark")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ADS | Stevelogsmarketplace</title>
+<title>Post ADS | Stevelogsmarketplace</title>
 <meta name="description" content="Submit your advertisement in a few simple steps. Pay from your wallet and our team publishes it for you.">
 <script src="/js/auth-keeper.js?v=1"></script>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css">
@@ -295,7 +295,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <div class="page" id="page-ads" style="display:none"></div>
 <header class="ad-top">
   <a class="ad-ic" href="/dashboard" id="btnBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <h1 id="topTitle">ADS</h1>
+  <h1 id="topTitle">Post ADS</h1>
   <a class="ad-wallet" href="/deposit" aria-label="Wallet balance"><small>Wallet</small><span id="walletAmt">—</span></a>
   <button class="ad-ic" id="btnMine" type="button" aria-label="My ADS"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></button>
 </header>
@@ -442,7 +442,7 @@ function api(path,opts){
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},4500)}
 function setBalance(n){S.balance=Math.round(Number(n)||0);$('walletAmt').textContent=money(S.balance)}
 function show(v){S.view=v;['Form','Done','Mine','Off'].forEach(function(x){$('v'+x).classList.toggle('on','v'+x==='v'+v.charAt(0).toUpperCase()+v.slice(1))});
-  $('topTitle').textContent=v==='mine'?'My ADS':'ADS';
+  $('topTitle').textContent=v==='mine'?'My ADS':'Post ADS';
   $('bar').style.display=v==='form'?'':'none';
   $('btnBack').setAttribute('href',v==='form'?'/dashboard':'#');window.scrollTo({top:0})}
 $('btnBack').addEventListener('click',function(e){if(S.view!=='form'){e.preventDefault();show('form')}});
