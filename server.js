@@ -1641,6 +1641,8 @@ require('./lib/otp-suite')(app, { mongoose, User, Transaction, auth, anyAdminAut
 require('./lib/vtu')({ app, mongoose, User, Transaction, auth, anyAdminAuth });
 // Gift Delivery (catalogue, address, wallet checkout, admin email + status) - see lib/gifts.js
 require('./lib/gifts').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, upload, fileUrl, getSiteLinks, sendAdminEmail });
+// ADS submissions (categories, image upload, wallet checkout, admin review) - see lib/adsub.js
+require('./lib/adsub').register(app, { mongoose, User, Transaction, auth, anyAdminAuth, multer, cloudinary, cloudinaryConfigured, uploadDir, sendAdminEmail });
 // Live purchases feed + Buy Number notice banner
 require('./lib/live-purchases').register(app, { User, Transaction, auth });
 require('./lib/number-notice').register(app, { mongoose, adminAuth });
@@ -8668,6 +8670,7 @@ app.get('/number-history', (req, res) => (res.set('Cache-Control', 'no-store, mu
 app.get('/order-status', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'order-status.html'))));
 app.get('/marketplace2', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'marketplace2.html'))));
 app.get('/marketplace3', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'marketplace3.html'))));
+app.get('/ads', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'ads-submit.html'))));
 app.get('/gift-delivery', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'gift-delivery.html'))));
 app.get('/marketplace4', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'marketplace4.html'))));
 app.get('/marketplace', (req, res) => (res.set('Cache-Control', 'no-store, must-revalidate'), res.sendFile(path.join(__dirname, 'public', 'marketplace.html'))));
