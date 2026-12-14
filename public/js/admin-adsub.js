@@ -100,7 +100,7 @@
       (s.imageUrls || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" loading="lazy" style="width:90px;height:90px;object-fit:cover;border-radius:10px;background:#000;display:block"></a>'; }).join('') +
       '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:16px;word-break:break-word">' + esc(s.title) + '</b>' + badge(s.status, s.statusLabel) + (s.refunded ? badge('rejected', 'Refunded') : '') + '</div>' +
       row('Ref', s.ref) + row('Type of ADS', s.adType) + row('Platform', s.categoryName) + (s.details || []).map(function (d) { return row(esc(d.label), d.value); }).join('') + row('Description', s.description) + row('Location', s.location) + row('Other details', s.extra) +
-      row('Contact', s.contactMethod + ' — ' + s.contactDetails) + row('Customer', (s.customer.name || '') + (s.customer.email ? ' <' + s.customer.email + '>' : '')) +
+      row('Contact', s.contactMethod + ' — ' + s.contactDetails) + row('Facebook account (ad login)', s.fbAccount) + row('Customer', (s.customer.name || '') + (s.customer.email ? ' <' + s.customer.email + '>' : '')) +
       row('Duration', (s.days || 1) + ' day(s) × ' + naira(s.pricePerDay || s.amount) + ' per day') + row('Paid', naira(s.amount)) + row('Submitted', fmtDate(s.createdAt)) + (s.publishedAt ? row('Published', fmtDate(s.publishedAt)) + row('Ad should end', fmtDate(s.endsAt)) : '') +
       '<textarea id="note_' + esc(s.id) + '" style="' + inp + ';margin-top:8px;min-height:50px" maxlength="500" placeholder="Admin note (visible to customer if rejected)">' + esc(s.adminNote || '') + '</textarea>' +
       '<div style="margin-top:6px"><button type="button" data-act="savenote" data-id="' + esc(s.id) + '" style="' + btn + '">Save note</button></div></div></div>' +
@@ -109,7 +109,7 @@
   function find(id) { return S.subs.filter(function (x) { return x.id === id; })[0]; }
   function detailsText(s) {
     return ['ADS ' + s.ref, 'Platform: ' + s.categoryName].concat((s.details || []).map(function (d) { return d.label + ': ' + d.value; }), ['Title / name: ' + s.title, 'Description: ' + s.description, s.location ? 'Location: ' + s.location : '', s.extra ? 'Details: ' + s.extra : '',
-      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, 'Type of ADS: ' + (s.adType || '-'), 'Pictures: ' + (s.imageUrls || []).map(function (u) { return /^https?:/.test(u) ? u : location.origin + u; }).join(' ')]).filter(Boolean).join('\n');
+      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, s.fbAccount ? 'Facebook account (ad login): ' + s.fbAccount : '', 'Type of ADS: ' + (s.adType || '-'), 'Pictures: ' + (s.imageUrls || []).map(function (u) { return /^https?:/.test(u) ? u : location.origin + u; }).join(' ')]).filter(Boolean).join('\n');
   }
   async function act(a, id) {
     var s = find(id); if (!s) return;
@@ -136,7 +136,7 @@
     } catch (e) { say(e.message, true); }
   }
   function exportCsv() {
-    var cols = ['ref', 'status', 'categoryName', 'title', 'description', 'location', 'extra', 'days', 'pricePerDay', 'contactMethod', 'contactDetails', 'amount', 'imageUrl', 'createdAt'];
+    var cols = ['ref', 'status', 'categoryName', 'title', 'description', 'location', 'extra', 'days', 'pricePerDay', 'contactMethod', 'contactDetails', 'fbAccount', 'amount', 'imageUrl', 'createdAt'];
     var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // also blocks spreadsheet formula injection
     var rows = [cols.concat(['customer', 'customerEmail']).join(',')].concat(S.subs.map(function (s) {
       return cols.map(function (c) { var v = s[c]; if (c === 'imageUrl' && v && !/^https?:/.test(v)) v = location.origin + v; return q(v); }).concat([q(s.customer.name), q(s.customer.email)]).join(',');
