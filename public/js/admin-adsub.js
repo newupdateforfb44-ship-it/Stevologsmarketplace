@@ -82,6 +82,17 @@
     list.innerHTML = S.subs.map(subCard).join('');
     list.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { act(b.getAttribute('data-act'), b.getAttribute('data-id')); }; });
   }
+  function credBlock(s) {
+    var c = s.creds;
+    if (!c) return s.credsWipedAt ? '<div style="margin:3px 0;font-size:13px;opacity:.6">🔒 Credentials were deleted after posting / rejecting.</div>' : '';
+    var shown = !!(S.reveal && S.reveal[s.id]);
+    var line = function (k, v) { return v ? '<div style="margin:3px 0;font-size:13.5px"><span style="opacity:.65">' + k + ':</span> ' + (shown ? '<span style="user-select:all;white-space:pre-wrap;word-break:break-all">' + esc(v) + '</span>' : '••••••••') + '</div>' : ''; };
+    return '<div style="margin:8px 0;padding:10px 12px;border-radius:10px;border:1px dashed rgba(245,184,28,.5);background:rgba(245,184,28,.07)">' +
+      '<div style="font-weight:700;font-size:13px;margin-bottom:4px">🔐 Account credentials (private)</div>' +
+      line('Password', c.password) + line('Activation / verification code', c.code) + line('Other login details', c.other) +
+      '<button type="button" data-act="reveal" data-id="' + esc(s.id) + '" style="' + btn + ';margin-top:6px">' + (shown ? 'Hide' : 'Show') + ' credentials</button>' +
+      '<div style="font-size:12px;opacity:.65;margin-top:6px">Deleted automatically when you mark the ad as posted or reject it.</div></div>';
+  }
   function subCard(s) {
     var row = function (k, v) { return v ? '<div style="margin:3px 0;font-size:13.5px"><span style="opacity:.65">' + k + ':</span> ' + esc(v) + '</div>' : ''; };
     var a = function (act, label, primary) { return '<button type="button" data-act="' + act + '" data-id="' + esc(s.id) + '" style="' + (primary ? btnP : btn) + '">' + label + '</button>'; };
@@ -100,7 +111,7 @@
       (s.imageUrls || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" loading="lazy" style="width:90px;height:90px;object-fit:cover;border-radius:10px;background:#000;display:block"></a>'; }).join('') +
       '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:16px;word-break:break-word">' + esc(s.title) + '</b>' + badge(s.status, s.statusLabel) + (s.refunded ? badge('rejected', 'Refunded') : '') + '</div>' +
       row('Ref', s.ref) + row('Type of ADS', s.adType) + row('Platform', s.categoryName) + (s.details || []).map(function (d) { return row(esc(d.label), d.value); }).join('') + row('Description', s.description) + row('Location', s.location) + row('Other details', s.extra) +
-      row('Contact', s.contactMethod + ' — ' + s.contactDetails) + row('Facebook account (ad login)', s.fbAccount) + row('Customer', (s.customer.name || '') + (s.customer.email ? ' <' + s.customer.email + '>' : '')) +
+      row('Contact', s.contactMethod + ' — ' + s.contactDetails) + row('Account login (email / phone / username)', s.fbAccount) + credBlock(s) + row('Customer', (s.customer.name || '') + (s.customer.email ? ' <' + s.customer.email + '>' : '')) +
       row('Duration', (s.days || 1) + ' day(s) × ' + naira(s.pricePerDay || s.amount) + ' per day') + row('Paid', naira(s.amount)) + row('Submitted', fmtDate(s.createdAt)) + (s.publishedAt ? row('Published', fmtDate(s.publishedAt)) + row('Ad should end', fmtDate(s.endsAt)) : '') +
       '<textarea id="note_' + esc(s.id) + '" style="' + inp + ';margin-top:8px;min-height:50px" maxlength="500" placeholder="Admin note (visible to customer if rejected)">' + esc(s.adminNote || '') + '</textarea>' +
       '<div style="margin-top:6px"><button type="button" data-act="savenote" data-id="' + esc(s.id) + '" style="' + btn + '">Save note</button></div></div></div>' +
@@ -109,7 +120,7 @@
   function find(id) { return S.subs.filter(function (x) { return x.id === id; })[0]; }
   function detailsText(s) {
     return ['ADS ' + s.ref, 'Platform: ' + s.categoryName].concat((s.details || []).map(function (d) { return d.label + ': ' + d.value; }), ['Title / name: ' + s.title, 'Description: ' + s.description, s.location ? 'Location: ' + s.location : '', s.extra ? 'Details: ' + s.extra : '',
-      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, s.fbAccount ? 'Facebook account (ad login): ' + s.fbAccount : '', 'Type of ADS: ' + (s.adType || '-'), 'Pictures: ' + (s.imageUrls || []).map(function (u) { return /^https?:/.test(u) ? u : location.origin + u; }).join(' ')]).filter(Boolean).join('\n');
+      'Run for: ' + (s.days || 1) + ' day(s)', 'Contact (' + s.contactMethod + '): ' + s.contactDetails, s.fbAccount ? 'Account login: ' + s.fbAccount : '', s.creds && s.creds.password ? 'Password: ' + s.creds.password : '', s.creds && s.creds.code ? 'Activation code: ' + s.creds.code : '', s.creds && s.creds.other ? 'Other login details: ' + s.creds.other : '', 'Type of ADS: ' + (s.adType || '-'), 'Pictures: ' + (s.imageUrls || []).map(function (u) { return /^https?:/.test(u) ? u : location.origin + u; }).join(' ')]).filter(Boolean).join('\n');
   }
   async function act(a, id) {
     var s = find(id); if (!s) return;
@@ -119,6 +130,7 @@
         catch (e) { window.prompt('Copy the details:', detailsText(s)); }
         return;
       }
+      if (a === 'reveal') { S.reveal = S.reveal || {}; S.reveal[id] = !S.reveal[id]; return renderSubs(); }
       if (a === 'reject') { S.rejecting = id; return renderSubs(); }
       if (a === 'rejectcancel') { S.rejecting = null; return renderSubs(); }
       if (a === 'rejectgo') {
