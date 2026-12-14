@@ -355,9 +355,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     </div>
 
     <div class="ad-step" data-s="6" hidden>
-      <div class="ad-panel"><h3>How should people contact you?</h3><p class="sub">Choose a contact app and enter your details.</p>
+      <div class="ad-panel"><h3>How should people contact you?</h3><p class="sub">Choose a contact app, enter your details and the Facebook account for your ad.</p>
         <div class="ad-f" data-f="method"><label>Contact method</label><div class="ad-chips" id="methods"></div><div class="err">Please select a contact method.</div></div>
         <div class="ad-f" data-f="contact"><label for="contact" id="contactLbl">Contact number or details</label><input id="contact" maxlength="120" autocomplete="off" placeholder="Select a method first"><div class="err" id="errContact">Please enter your contact details.</div></div>
+        <div class="ad-f" data-f="fb"><label for="fbAccount">Facebook account for your ad login</label><input id="fbAccount" maxlength="200" autocomplete="off" placeholder="Facebook name, profile link, email or phone number"><div class="cnt" style="text-align:left">This is the Facebook account our team will use to post your ad.</div><div class="err">Please enter the Facebook account you want to use.</div></div>
       </div>
     </div>
 
@@ -411,9 +412,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   </button>
   <button class="bt-item" id="btChat" onclick="window.location.href='/support'">
  <span class="bt-icon"><svg class="icon i-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg></span><span class="bt-label">Support</span>
-  </button>
-  <button class="bt-item" id="btProfile" onclick="window.location.href='/settings'">
- <span class="bt-icon"><svg class="icon i-user" aria-hidden="true"><use href="#i-user"/></svg></span><span class="bt-label">Profile</span>
   </button>
 </nav>
 <script>
@@ -470,7 +468,7 @@ function validate(n){
   if(n===3)return S.days>=1&&S.days<=S.maxDays;
   if(n===4){var t=$('title').value.trim().length>=2;var im=S.files.length>0;bad('title',!t);bad('image',!im);if(!im)$('errImg').textContent='Please upload at least one picture.';return t&&im}
   if(n===5){var d=$('description').value.trim().length>=10;bad('description',!d);answers().forEach(function(a){if(!bad('f_'+a.key,a.required&&a.value.length<2))d=false});return d}
-  if(n===6){var m=!!S.method;bad('method',!m);var msg=contactError();bad('contact',!!msg);$('errContact').textContent=msg||'';return m&&!msg}
+  if(n===6){var m=!!S.method;bad('method',!m);var msg=contactError();bad('contact',!!msg);$('errContact').textContent=msg||'';var fb=$('fbAccount').value.trim().length>=3;bad('fb',!fb);return m&&!msg&&fb}
   return true;
 }
 function contactError(){
@@ -561,17 +559,18 @@ $('file').addEventListener('change',function(){
 $('description').addEventListener('input',function(){$('descCnt').textContent=this.value.length;if(this.value.trim().length>=10)bad('description',false)});
 $('title').addEventListener('input',function(){if(this.value.trim().length>=2)bad('title',false)});
 $('contact').addEventListener('input',function(){if(!contactError())bad('contact',false)});
+$('fbAccount').addEventListener('input',function(){if(this.value.trim().length>=3)bad('fb',false)});
 
 /* ---------- preview & pay ---------- */
 function renderPreview(){
   var m=S.method||{};
   $('preview').innerHTML=S.files.map(function(p){return '<img src="'+p.url+'" alt="Your advertisement picture">'}).join('')+
     '<div class="bd"><span class="tag">'+esc(S.cat.name+' · '+typeLabel())+'</span><h4>'+esc($('title').value.trim())+'</h4><p>'+esc($('description').value.trim())+'</p>'+
-    '<div class="ct"><span>🗓️ Runs for '+S.days+' day'+(S.days>1?'s':'')+'</span>'+answers().filter(function(a){return a.value}).map(function(a){return '<span>'+esc(a.label+': '+a.value)+'</span>'}).join('')+($('extra').value.trim()?'<span>ℹ️ '+esc($('extra').value.trim())+'</span>':'')+'<span>'+esc(m.name||'')+': '+esc($('contact').value.trim())+'</span></div></div>';
+    '<div class="ct"><span>🗓️ Runs for '+S.days+' day'+(S.days>1?'s':'')+'</span>'+answers().filter(function(a){return a.value}).map(function(a){return '<span>'+esc(a.label+': '+a.value)+'</span>'}).join('')+($('extra').value.trim()?'<span>ℹ️ '+esc($('extra').value.trim())+'</span>':'')+'<span>'+esc(m.name||'')+': '+esc($('contact').value.trim())+'</span><span>Facebook: '+esc($('fbAccount').value.trim())+'</span></div></div>';
 }
 function renderPay(){
   var p=total();
-  $('paySum').innerHTML='<div class="ad-sum"><span>Platform</span><b>'+esc(S.cat.name)+'</b></div><div class="ad-sum"><span>Type of ADS</span><b>'+esc(typeLabel())+'</b></div><div class="ad-sum"><span>Duration</span><b>'+S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price)+'</b></div><div class="ad-sum"><span>Advertisement</span><b>'+esc($('title').value.trim())+'</b></div><div class="ad-sum"><span>Wallet balance</span><b>'+money(S.balance)+'</b></div><div class="ad-sum tot"><span>Advertisement fee</span><b>'+money(p)+'</b></div>';
+  $('paySum').innerHTML='<div class="ad-sum"><span>Platform</span><b>'+esc(S.cat.name)+'</b></div><div class="ad-sum"><span>Type of ADS</span><b>'+esc(typeLabel())+'</b></div><div class="ad-sum"><span>Duration</span><b>'+S.days+' day'+(S.days>1?'s':'')+' × '+money(S.cat.price)+'</b></div><div class="ad-sum"><span>Advertisement</span><b>'+esc($('title').value.trim())+'</b></div><div class="ad-sum"><span>Facebook account</span><b>'+esc($('fbAccount').value.trim())+'</b></div><div class="ad-sum"><span>Wallet balance</span><b>'+money(S.balance)+'</b></div><div class="ad-sum tot"><span>Advertisement fee</span><b>'+money(p)+'</b></div>';
   var low=$('payLow');
   if(S.balance<p){low.style.display='block';low.innerHTML='Your wallet balance is too low for this advertisement. You need <b>'+money(p-S.balance)+'</b> more. Please fund your wallet, then come back to submit.<br><a href="/deposit">Fund wallet</a>'}
   else low.style.display='none';
@@ -584,7 +583,7 @@ function submit(){
   var fd=new FormData();
   fd.append('clientRef',S.clientRef);fd.append('categoryId',S.cat.id);fd.append('adType',S.type);if(isOther())fd.append('adTypeCustom',$('typeOther').value.trim());fd.append('days',String(S.days));fd.append('title',$('title').value.trim());
   fd.append('description',$('description').value.trim());answers().forEach(function(a){fd.append('f_'+a.key,a.value)});fd.append('extra',$('extra').value.trim());
-  fd.append('contactMethod',S.method.name);fd.append('contactDetails',$('contact').value.trim());S.files.forEach(function(p){fd.append('images',p.file)});
+  fd.append('contactMethod',S.method.name);fd.append('contactDetails',$('contact').value.trim());fd.append('fbAccount',$('fbAccount').value.trim());S.files.forEach(function(p){fd.append('images',p.file)});
   api('/api/adsub/submit',{method:'POST',body:fd}).then(function(d){
     setBalance(d.balance);
     try{sessionStorage.removeItem('ad_ref')}catch(e){}
@@ -605,7 +604,7 @@ function submit(){
 function resetForm(){
   S.busy=false;S.cat=null;S.days=1;S.method=null;S.type='';$('typeOther').value='';$('typeOtherBox').hidden=true;S.files.forEach(function(p){URL.revokeObjectURL(p.url)});S.files=[];S.clientRef=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
   try{sessionStorage.setItem('ad_ref',S.clientRef)}catch(e){}
-  ['title','description','extra','contact','file'].forEach(function(i){$(i).value=''});$('descCnt').textContent='0';
+  ['title','description','extra','contact','fbAccount','file'].forEach(function(i){$(i).value=''});$('descCnt').textContent='0';
   renderThumbs();renderTypes();renderCats();renderDur();renderFields();renderMethods();showStep(1);
 }
 
