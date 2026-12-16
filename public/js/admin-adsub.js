@@ -214,11 +214,19 @@
   function renderSettings() {
     var s = S.settings, body = $('adsBody');
     var kinds = [['phone', 'Phone number'], ['handle', 'Username or number'], ['email', 'Email'], ['any', 'Any text']];
+    var types = (s.adTypes || []).slice();
+    var typeChips = types.map(function (t, i) {
+      return '<span style="display:inline-flex;align-items:center;gap:4px;padding:5px 4px 5px 12px;border-radius:99px;border:1px solid var(--border2,#333);background:var(--bg3,#111);font-size:13px">' + esc(t) +
+        '<button type="button" data-tr="' + i + '" title="Remove this type" aria-label="Remove ' + esc(t) + '" style="border:0;background:none;color:inherit;cursor:pointer;font-size:17px;line-height:1;padding:2px 7px;font-family:inherit">×</button></span>';
+    }).join('') || '<span style="font-size:13px;opacity:.7">No types yet. Add one below.</span>';
     body.innerHTML =
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:10px">ADS feature</div>' +
       '<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="sEnabled"' + (s.enabled ? ' checked' : '') + '> ADS submissions are open to customers</label>' +
       '<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><label style="font-size:13.5px">Longest duration a customer can choose (days)</label><input id="sMaxDays" type="number" min="1" max="365" style="' + inp + ';width:100px" value="' + esc(s.maxDays || 30) + '"></div>' +
-      '<label style="display:block;font-size:13.5px;margin-bottom:4px">Types of ADS customers can choose (one per line)</label><textarea id="sTypes" rows="7" style="' + inp + ';margin-bottom:10px">' + esc((s.adTypes || []).join('\n')) + '</textarea>' +
+      '<div style="font-size:13.5px;font-weight:700;margin-bottom:4px">Types of ADS customers can choose</div>' +
+      '<div style="font-size:12.5px;opacity:.7;margin-bottom:8px">Add any kind you want, e.g. Dating Ads, Celebrity Ads, Car Rental Ads. Adding or removing saves straight away.</div>' +
+      '<div id="tList" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' + typeChips + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><input id="tNew" maxlength="60" autocomplete="off" placeholder="Type a new kind of ADS" style="' + inp + ';flex:1;min-width:180px;width:auto"><button type="button" id="tAdd" style="' + btnP + '">+ Add type</button></div>' +
       '<input id="sNotice" style="' + inp + '" maxlength="300" placeholder="Optional notice shown at the top of the ADS page" value="' + esc(s.notice || '') + '"></div>' +
       '<div style="' + card + '"><div style="font-weight:800;margin-bottom:10px">Contact methods customers can choose</div><div id="mList">' +
       (s.methods || []).map(function (m, i) {
@@ -234,10 +242,34 @@
       });
       return list;
     };
-    $('mAdd').onclick = function () { s.adTypes = $('sTypes').value.split('\n'); s.methods = collect(); s.methods.push({ name: '', kind: 'any', active: true }); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); };
-    body.querySelectorAll('[data-mr]').forEach(function (b) { b.onclick = function () { s.adTypes = $('sTypes').value.split('\n'); s.methods = collect(); s.methods.splice(+b.getAttribute('data-mr'), 1); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); }; });
+    $('mAdd').onclick = function () { s.methods = collect(); s.methods.push({ name: '', kind: 'any', active: true }); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); };
+    body.querySelectorAll('[data-mr]').forEach(function (b) { b.onclick = function () { s.methods = collect(); s.methods.splice(+b.getAttribute('data-mr'), 1); s.enabled = $('sEnabled').checked; s.notice = $('sNotice').value; renderSettings(); }; });
+
+    // Types of ADS: add / remove one at a time, saved right away
+    var saveTypes = async function (list, okMsg) {
+      try { await call('POST', '/api/admin/adsub/settings', { adTypes: list }); await window.adsAdmLoad(); say(okMsg); }
+      catch (er) { say(er.message, true); }
+    };
+    var addType = function () {
+      var v = $('tNew').value.replace(/\s+/g, ' ').trim();
+      if (!v) return say('Type the kind of ADS first.', true);
+      if (types.some(function (t) { return t.toLowerCase() === v.toLowerCase(); })) return say('"' + v + '" is already in the list.', true);
+      if (types.length >= 60) return say('You can have up to 60 types of ADS.', true);
+      saveTypes(types.concat([v]), 'Added "' + v + '".');
+    };
+    $('tAdd').onclick = addType;
+    $('tNew').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); addType(); } };
+    body.querySelectorAll('[data-tr]').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-tr');
+        if (types.length <= 1) return say('Keep at least one type of ADS.', true);
+        var gone = types[i];
+        saveTypes(types.filter(function (_, j) { return j !== i; }), 'Removed "' + gone + '".');
+      };
+    });
+
     $('sSave').onclick = async function () {
-      try { await call('POST', '/api/admin/adsub/settings', { enabled: $('sEnabled').checked, notice: $('sNotice').value, maxDays: $('sMaxDays').value, adTypes: $('sTypes').value.split('\n'), methods: collect().filter(function (m) { return m.name && m.name.trim(); }) }); say('Settings saved.'); window.adsAdmLoad(); }
+      try { await call('POST', '/api/admin/adsub/settings', { enabled: $('sEnabled').checked, notice: $('sNotice').value, maxDays: $('sMaxDays').value, methods: collect().filter(function (m) { return m.name && m.name.trim(); }) }); say('Settings saved.'); window.adsAdmLoad(); }
       catch (er) { say(er.message, true); }
     };
   }
