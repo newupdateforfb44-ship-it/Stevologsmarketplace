@@ -3,7 +3,7 @@
    icon/label/value/chevron. That squeezed the label into a 1-letter column and pushed the
    trigger off-screen. Once the trigger exists, the tile becomes a plain full-width box and the
    legacy parts (still in the DOM for the page scripts) are hidden. */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 .select-tile{display:block!important;box-sizing:border-box;width:100%;max-width:100%;min-height:0!important;padding:0!important;margin-bottom:12px!important;overflow:hidden;background:transparent!important;border:0!important;box-shadow:none!important}
 .select-tile:has(.ks-sheet-trigger)>.st-icon,
 .select-tile:has(.ks-sheet-trigger)>.st-body,
