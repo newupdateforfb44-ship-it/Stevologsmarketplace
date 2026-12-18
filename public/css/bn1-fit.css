@@ -36,3 +36,33 @@ div:has(>#g2StockStatus)>*{max-width:100%;min-width:0;font-size:12px!important}
 #g2RefreshBtn{padding:8px 12px!important;white-space:nowrap}
 #g2BuyBtn,#numBuyBtn{box-sizing:border-box;font-size:14.5px!important;padding:14px!important}
 .srv-search::placeholder{font-size:13px;text-overflow:ellipsis}
+
+/* ── Overflow guard (v2) ─────────────────────────────────────────────────────
+   After "Buy This Number" the page re-runs its live price/stock check and repaints the pool
+   tile with a long label ("Pool 1 — Lower SMS rate — ₦350 (23176 left)"). The earlier
+   `.st-value{display:inline-flex}` polish made that label as wide as its text, which pushed the
+   whole step card past the phone width. Everything below keeps every row inside the card. */
+.wrap>*{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.wrap .card{width:100%;max-width:100%!important;min-width:0!important;box-sizing:border-box;overflow-x:clip}
+.wrap .card *{min-width:0;box-sizing:border-box}
+.wrap .card img,.wrap .card svg{max-width:100%}
+.st-value,.st-value *{max-width:100%}
+.st-value{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.st-body{min-width:0!important;overflow:hidden}
+.select-tile .ks-sheet-trigger{overflow:hidden}
+.select-tile .ks-sheet-labels{min-width:0!important;overflow:hidden}
+.select-tile .ks-sheet-title,.select-tile .ks-sheet-subtitle{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price-box{width:100%;max-width:100%;gap:10px}
+.price-box b{min-width:0;overflow-wrap:anywhere;text-align:right}
+.pool-guide,.pool-guide span{max-width:100%;overflow-wrap:anywhere}
+.quick-chips{display:flex!important;flex-wrap:wrap!important;max-width:100%}
+.quick-chips button,.quick-chips .chip{max-width:100%;white-space:normal}
+div:has(>#g2StockStatus){max-width:100%;min-width:0}
+#g2StockStatus{white-space:normal;overflow-wrap:anywhere}
+
+/* Confirmation pop-up: always fits the screen and scrolls instead of widening the page */
+#slmDlg{box-sizing:border-box;overflow-y:auto;overflow-x:hidden;max-width:100vw}
+#slmDlg .slm-card{box-sizing:border-box;width:min(430px,100%);max-width:100%;max-height:calc(100dvh - 36px);overflow-y:auto}
+#slmDlg .slm-card p{overflow-wrap:anywhere;word-break:break-word}
+#slmDlg .slm-card .row{flex-wrap:wrap}
+#slmDlg .slm-card button{min-width:0}
