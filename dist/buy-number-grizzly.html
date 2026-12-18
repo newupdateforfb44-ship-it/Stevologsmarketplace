@@ -329,7 +329,11 @@ details[open]>.how-sum{margin-bottom:6px}
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#ffffff"/>
-<link rel="stylesheet" href="/css/stevo-palette.css?v=1"></head>
+<link rel="stylesheet" href="/css/stevo-palette.css?v=1"><link rel="stylesheet" href="/css/stevo-select-sheet.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/stevo-standard.css?v=1">
+<link rel="stylesheet" href="/css/bn1-fit.css?v=2">
+</head>
 <body>
 <!-- Shared UI icon sprite (replaces emoji site-wide) — referenced via <svg class="icon i-NAME"><use href="#i-NAME"/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -646,7 +650,7 @@ details[open]>.how-sum{margin-bottom:6px}
       <div id="numCountryStep">
       <div class="step-label">Step 2 — Search &amp; pick the country</div>
       <div class="sugg-wrap">
-        <input class="srv-search" id="s1CountrySearch" autocomplete="off" placeholder="Type a country — USA, Canada, UK…"
+        <input class="srv-search" id="s1CountrySearch" autocomplete="off" placeholder="Type a country — USA, Mexico, Germany…"
                oninput="filterS1Countries()" onfocus="filterS1Countries()" autocorrect="off" spellcheck="false" name="s1-country-search-nofill" readonly onfocusin="this.removeAttribute('readonly')"/>
         <div class="sugg" id="s1CountrySugg"></div>
       </div>
@@ -723,7 +727,7 @@ details[open]>.how-sum{margin-bottom:6px}
       <div class="step-label">Step 2 — Search &amp; pick the country</div>
       <div class="sugg-wrap">
         <input class="srv-search" id="g2CountrySearch" autocomplete="off"
-               placeholder="Type a country — Nigeria, USA, India…"
+               placeholder="Type a country — USA, Mexico, Germany…"
                oninput="filterG2Countries()" onfocus="filterG2Countries()" disabled/>
         <div class="sugg" id="g2CountrySugg"></div>
       </div>
@@ -991,7 +995,7 @@ function onNovaServerChange() {
   const countrySelect = document.getElementById('numCountrySelect');
   countrySelect.disabled = !selectedNovaServerId;
   document.getElementById('s1CountrySearch').disabled = !selectedNovaServerId;
-  document.getElementById('s1CountrySearch').placeholder = selectedNovaServerId ? 'Type a country — UK, Ghana, India…' : 'Select a server first';
+  document.getElementById('s1CountrySearch').placeholder = selectedNovaServerId ? 'Type a country — USA, Mexico, Germany…' : 'Select a server first';
   // USA servers only sell USA numbers: skip the country step and go straight to services.
   if (countryStep) countryStep.style.display = isUsa ? 'none' : '';
   if (svcLabel) svcLabel.textContent = isUsa ? 'Step 2 — Search & pick the service' : 'Step 3 — Search & pick the service';
@@ -2209,7 +2213,6 @@ function dismissAnnouncement() {
 <script src="js/country-select.js?v=20260910a" defer></script>
 <script src="js/global-pay.js?v=20260910a" defer></script>
   <script src="js/wallet.js?v=20260910a" defer></script>
-<script src="js/dev-credit.js?v=20260910a" defer></script>
 
 <!-- ══ Standard number-shop polish: real app logos + real country flags on every picker ══
      Presentation-only layer. It never changes what is bought, priced or sent to the API —
@@ -2327,5 +2330,7 @@ function dismissAnnouncement() {
 <script src="/js/section-tabs.js?v=1" defer></script>
   <script src="/js/page-transitions.js?v=1" defer></script>
 <script src="/js/loader-failsafe.js?v=1" defer></script>
+<script src="/js/page-notice.js?v=1" defer></script>
+<script src="/js/stevo-select-sheet.js?v=5" defer></script>
 </body>
 </html>
