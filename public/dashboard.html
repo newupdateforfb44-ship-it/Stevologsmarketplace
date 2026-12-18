@@ -652,11 +652,16 @@
     ['/ads','svc-violet','<span style="font-size:24px">&#128226;</span>','Post ADS','NEW']
   ];
   var a=document.querySelector('.dsh-svc-item');
-  if(a&&a.parentElement){
-    a.parentElement.innerHTML=F.map(function(f){
+  var svcBox=a&&a.parentElement;
+  function drawSvc(showAds){
+    if(!svcBox)return;
+    svcBox.innerHTML=F.filter(function(f){return showAds||f[0]!=='/ads'}).map(function(f){
       return '<a class="dsh-svc-item" href="'+f[0]+'"><div class="dsh-svc-icon '+f[1]+'">'+f[2]+'</div><span class="dsh-svc-label">'+f[3]+'</span>'+(f[4]?'<span class="dsh-svc-badge">'+f[4]+'</span>':'')+'</a>';
     }).join('');
   }
+  // Post ADS tile follows the admin switch (Admin -> ADS Submissions). Hidden until we know it is ON.
+  drawSvc(false);
+  fetch('/api/adsub/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){drawSvc(!d||d.enabled!==false)}).catch(function(){drawSvc(true)});
 
   // Floating support button goes straight to the support page
   document.addEventListener('click',function(ev){
