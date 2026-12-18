@@ -49,7 +49,12 @@
   function render() {
     var st = S.stats;
     var tabs = [['subs', 'Submissions'], ['cats', 'Platforms & prices'], ['set', 'Settings']];
+    var on = S.settings.enabled !== false;
     root.innerHTML =
+      '<div style="' + card + ';display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-color:' + (on ? '#34d399' : '#ff8aa0') + '">' +
+      '<div><div style="font-weight:800">Post ADS on customer panel: <span style="color:' + (on ? '#34d399' : '#ff8aa0') + '">' + (on ? 'ON' : 'OFF') + '</span></div>' +
+      '<div style="font-size:12.5px;opacity:.75;margin-top:3px">' + (on ? 'Customers can see the Post ADS button and submit ads.' : 'Hidden from customers. The Post ADS button is removed from their dashboard and the page is closed.') + '</div></div>' +
+      '<button type="button" id="adsMaster" style="' + (on ? btn : btnP) + '">' + (on ? 'Turn OFF' : 'Turn ON') + '</button></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px">' +
       [['Pending', st.pending, COLORS.pending], ['Approved', st.approved, COLORS.approved], ['Posted', st.published, COLORS.published], ['Rejected', st.rejected, COLORS.rejected], ['Revenue kept', naira(st.revenue), 'var(--t1,#fff)']]
         .map(function (x) { return '<div style="' + card + ';margin:0;text-align:center"><div style="font-size:12px;opacity:.7">' + x[0] + '</div><div style="font-weight:800;font-size:20px;color:' + x[2] + '">' + esc(x[1] == null ? 0 : x[1]) + '</div></div>'; }).join('') +
@@ -57,6 +62,11 @@
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' + tabs.map(function (t) { return '<button type="button" data-view="' + t[0] + '" style="' + (S.view === t[0] ? btnP : btn) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       '<div id="adsFb" style="min-height:18px;margin-bottom:8px;font-size:13px"></div>' +
       '<div id="adsBody"></div>';
+    $('adsMaster').onclick = async function () {
+      var b = this; b.disabled = true;
+      try { await call('POST', '/api/admin/adsub/settings', { enabled: !on }); await window.adsAdmLoad(); say(!on ? 'Post ADS is now ON for customers.' : 'Post ADS is now OFF and hidden from customers.'); }
+      catch (er) { b.disabled = false; say(er.message, true); }
+    };
     root.querySelectorAll('[data-view]').forEach(function (b) { b.onclick = function () { S.view = b.getAttribute('data-view'); render(); }; });
     if (S.view === 'subs') renderSubs(); else if (S.view === 'cats') renderCats(); else renderSettings();
   }
