@@ -212,6 +212,9 @@
       var tile = e.target.closest && e.target.closest('.select-tile');
       if (!tile) return;
       var sel = tile.querySelector('select'); if (!sel) return;
+      /* The dark searchable sheet (stevo-select-sheet.js) already handles this tile. Opening this
+         white picker too made people pick twice, so step aside whenever the dark sheet is there. */
+      if (tile.querySelector('.ks-sheet-trigger') || document.querySelector('script[src*="stevo-select-sheet"]')) return;
       e.preventDefault();
       if (sel.disabled) { var hint = ((tile.querySelector('.st-value') || {}).textContent || '').trim(); if (hint) banner(hint, 'info', { title: 'One step at a time', ms: 2600 }); return; }
       openPick(sel, tile);
